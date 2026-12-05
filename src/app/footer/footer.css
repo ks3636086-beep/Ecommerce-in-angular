@@ -1,0 +1,99 @@
+.footer {
+  background: #0f172a;
+  color: #cbd5e1;
+  border-top: 1px solid #1e293b;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.footer-brand {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.footer-col p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.footer-col h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.footer-col a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+  .footer-col a:hover {
+    color: #38bdf8;
+  }
+
+.newsletter-form {
+  display: flex;
+  gap: 0.4rem;
+}
+
+  .newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.85rem;
+    outline: none;
+  }
+
+  .newsletter-form button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+    .newsletter-form button:hover {
+      background: #7dd3fc;
+    }
+
+.sub-msg {
+  margin-top: 0.5rem !important;
+  color: #34d399 !important;
+  font-size: 0.82rem !important;
+}
+
+.footer-bottom {
+  border-top: 1px solid #1e293b;
+  text-align: center;
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+  .footer-bottom p {
+    margin: 0;
+  }

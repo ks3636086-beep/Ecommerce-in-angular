@@ -1,0 +1,61 @@
+<header class="navbar">
+  <div class="nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="brand">
+      <span class="brand-badge">M</span>
+      <span class="brand-name">MyStore</span>
+    </a>
+
+    <!-- Search Bar -->
+    <form class="search-box" (submit)="onSearchSubmit($event)">
+      <input type="text"
+             placeholder="Search products, brands..."
+             [value]="searchQuery()"
+             (input)="onSearchInput($event)" />
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+
+    <!-- Navigation Links & Actions -->
+    <nav class="nav-links" [class.open]="isMobileMenuOpen()">
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeDropdown()">
+        Home
+      </a>
+
+      <!-- Categories Dropdown -->
+      <div class="dropdown">
+        <button type="button" class="dropdown-btn" (click)="toggleDropdown()">
+          Categories <span class="arrow">▾</span>
+        </button>
+
+        @if (isDropdownOpen()) {
+        <div class="dropdown-menu">
+          @for (cat of categories; track cat) {
+          <a routerLink="/" (click)="closeDropdown()">{{ cat }}</a>
+          }
+        </div>
+        }
+      </div>
+
+      <a routerLink="/about" routerLinkActive="active" (click)="closeDropdown()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeDropdown()">Contact</a>
+    </nav>
+
+    <!-- Cart Badge & Mobile Toggle -->
+    <div class="nav-actions">
+      <a routerLink="/" class="cart-btn" aria-label="Shopping Cart">
+        <span>Cart</span>
+        <span class="cart-badge">{{ cartCount() }}</span>
+      </a>
+
+      <button type="button"
+              class="menu-toggle"
+              (click)="toggleMobileMenu()"
+              aria-label="Toggle Menu">
+        ☰
+      </button>
+    </div>
+  </div>
+</header>

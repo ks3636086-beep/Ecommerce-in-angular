@@ -1,0 +1,101 @@
+<section class="contact-page">
+  <!-- Header -->
+  <div class="contact-hero">
+    <span class="tag">GET IN TOUCH</span>
+    <h1>We’d Love to Hear From You</h1>
+    <p>
+      Have a question about an order, product availability, or bulk purchase?
+      Send us a message and our team will get right back to you.
+    </p>
+  </div>
+
+  <!-- Quick Contact Cards -->
+  <div class="info-grid">
+    @for (card of contactCards; track card.title) {
+    <div class="info-card">
+      <h3>{{ card.title }}</h3>
+      <p class="info-value">{{ card.value }}</p>
+      <p class="info-note">{{ card.note }}</p>
+    </div>
+    }
+  </div>
+
+  <!-- Form + Support Hours -->
+  <div class="contact-layout">
+    <form class="contact-form" (submit)="onSubmit($event)">
+      <h2>Send a Message</h2>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="contact-name">Your Name</label>
+          <input id="contact-name"
+                 type="text"
+                 placeholder="Enter your name"
+                 [value]="name()"
+                 (input)="name.set($any($event.target).value)"
+                 required />
+        </div>
+
+        <div class="field">
+          <label for="contact-email">Email Address</label>
+          <input id="contact-email"
+                 type="email"
+                 placeholder="you@example.com"
+                 [value]="email()"
+                 (input)="email.set($any($event.target).value)"
+                 required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contact-subject">Topic</label>
+        <select id="contact-subject"
+                [value]="subject()"
+                (change)="subject.set($any($event.target).value)">
+          <option value="Order Support">Order Support</option>
+          <option value="Product Inquiry">Product Inquiry</option>
+          <option value="Returns & Refunds">Returns &amp; Refunds</option>
+          <option value="Wholesale / Bulk">Wholesale / Bulk</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  [value]="message()"
+                  (input)="message.set($any($event.target).value)"
+                  required></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isSubmitting()">{{ isSubmitting() ? 'Sending...' : 'Send Message' }}</button>
+
+
+      @if (submitted()) {
+      <p class="success-msg">
+        Thank you! Aapka message submit ho gaya hai—hamari team jald sampark karegi.
+      </p>
+      }
+    </form>
+
+    <aside class="support-box">
+      <h3>Customer Care Hours</h3>
+      <p>
+        Hamari support team aapko order tracking, returns, aur product details mein
+        madad ke liye uplabdh hai.
+      </p>
+
+      <ul class="hours-list">
+        <li><span>Monday – Friday</span><strong>9:00 AM – 7:00 PM</strong></li>
+        <li><span>Saturday</span><strong>10:00 AM – 5:00 PM</strong></li>
+        <li><span>Sunday</span><strong>Closed</strong></li>
+      </ul>
+
+      <div class="aside-footer">
+        <span>Need quick store info first?</span>
+        <a routerLink="/about">Read About Us →</a>
+      </div>
+    </aside>
+  </div>
+</section>

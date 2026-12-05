@@ -1,0 +1,42 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col brand-col">
+      <a routerLink="/" class="footer-brand">MyStore</a>
+      <p>Quality products, fast delivery, and reliable shopping experience.</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Categories</h3>
+      <a routerLink="/">Electronics</a>
+      <a routerLink="/">Fashion & Apparel</a>
+      <a routerLink="/">Home & Kitchen</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Newsletter</h3>
+      <p>Get updates on new arrivals and offers.</p>
+      <form class="newsletter-form" (submit)="onNewsletterSubmit($event)">
+        <input type="email"
+               placeholder="Enter your email"
+               [value]="email()"
+               (input)="email.set($any($event.target).value)"
+               required />
+        <button type="submit">Subscribe</button>
+      </form>
+      @if (subscribed()) {
+      <p class="sub-msg">Subscribed! Updates yahan aayengi.</p>
+      }
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {{ year }} MyStore. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">Admin Panel</div>
+    <nav class="admin-nav">
+      <button type="button" class="nav-item active" (click)="fetchMessages()">
+        Messages ({{ messages().length }})
+      </button>
+      <a routerLink="/" class="nav-item">View Website</a>
+      <a routerLink="/contact" class="nav-item">Contact Form</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <h1>Contact Submissions</h1>
+      <button type="button" class="refresh-btn" (click)="fetchMessages()" [disabled]="loading()">
+        {{ loading() ? 'Refreshing...' : 'Refresh' }}
+      </button>
+    </header>
+
+    @if (loading()) {
+    <p class="status-text">Messages load ho rahe hain...</p>
+    } @else if (errorMsg()) {
+    <p class="error-text">Error: {{ errorMsg() }}</p>
+    } @else if (messages().length === 0) {
+    <p class="status-text">Abhi koi message nahi mila.</p>
+    } @else {
+    <div class="table-wrap">
+      <table class="msg-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Topic</th>
+            <th>Message</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of messages(); track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td><strong>{{ item.name }}</strong></td>
+            <td>{{ item.email }}</td>
+            <td><span class="badge">{{ item.subject }}</span></td>
+            <td class="msg-cell">{{ item.message }}</td>
+            <td>{{ item.created_at }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+  </main>
+</div>

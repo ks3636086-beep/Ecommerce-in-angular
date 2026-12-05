@@ -1,0 +1,13 @@
+<div class="app-shell">
+  @if (!isAdminRoute()) {
+  <app-navbar />
+  }
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+  @if (!isAdminRoute()) {
+  <app-footer />
+  }
+</div>
