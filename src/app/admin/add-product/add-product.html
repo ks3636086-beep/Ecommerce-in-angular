@@ -1,0 +1,133 @@
+<section class="page-header">
+  <div>
+    <h1>{{ editingId() !== null ? 'Edit Product' : 'Add New Product' }}</h1>
+    <p>
+      {{
+        editingId() !== null
+          ? 'Update product details below and save changes.'
+          : 'Fill in the details to add a new product to your store.'
+      }}
+    </p>
+  </div>
+  <a routerLink="/admin/products" class="btn-secondary">← Back to Products</a>
+</section>
+
+<div class="form-layout">
+  <form class="panel product-form" (submit)="saveProduct($event)">
+    @if (errorMsg()) {
+      <div class="error-banner">{{ errorMsg() }}</div>
+    }
+
+    <div class="form-group">
+      <label for="prod-name">Product Name</label>
+      <input
+        id="prod-name"
+        type="text"
+        placeholder="e.g. Wireless Headphones"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        name="name"
+      />
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="prod-cat">Category</label>
+        <select
+          id="prod-cat"
+          [ngModel]="category()"
+          (ngModelChange)="category.set($event)"
+          name="category"
+        >
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="prod-stock">Stock Quantity</label>
+        <input
+          id="prod-stock"
+          type="number"
+          min="0"
+          [ngModel]="stock()"
+          (ngModelChange)="stock.set($event)"
+          name="stock"
+        />
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="prod-price">Selling Price (₹)</label>
+        <input
+          id="prod-price"
+          type="number"
+          min="0"
+          [ngModel]="price()"
+          (ngModelChange)="price.set($event)"
+          name="price"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="prod-old-price">Original Price (₹)</label>
+        <input
+          id="prod-old-price"
+          type="number"
+          min="0"
+          [ngModel]="originalPrice()"
+          (ngModelChange)="originalPrice.set($event)"
+          name="originalPrice"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="prod-image">Product Image (from public/images)</label>
+      <select
+        id="prod-image"
+        [ngModel]="image()"
+        (ngModelChange)="image.set($event)"
+        name="image"
+      >
+        @for (img of sampleImages; track img.path) {
+          <option [value]="img.path">{{ img.label }} ({{ img.path }})</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="prod-desc">Short Description</label>
+      <textarea
+        id="prod-desc"
+        rows="3"
+        placeholder="Write a short description..."
+        [ngModel]="description()"
+        (ngModelChange)="description.set($event)"
+        name="description"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/admin/products" class="btn-secondary">Cancel</a>
+      <button type="submit" class="btn-primary">
+        {{ editingId() !== null ? 'Save Changes' : 'Add Product' }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Live Preview Card -->
+  <aside class="panel preview-card">
+    <span class="preview-tag">Live Preview</span>
+    <img [src]="image()" alt="Product preview" class="preview-img" />
+    <h3>{{ name() || 'Product Name' }}</h3>
+    <p class="preview-cat">{{ category() }}</p>
+    <p class="preview-desc">{{ description() || 'Product description will appear here.' }}</p>
+    <div class="preview-price">
+      <strong>₹{{ price() }}</strong>
+      <span>₹{{ originalPrice() }}</span>
+    </div>
+  </aside>
+</div>

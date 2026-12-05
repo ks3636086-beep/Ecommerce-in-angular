@@ -3,7 +3,7 @@
   <app-navbar />
   }
 
-  <main class="main-content">
+  <main class="main-content" [class.admin-full]="isAdminRoute()">
     <router-outlet />
   </main>
 

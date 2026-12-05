@@ -12,3 +12,9 @@
   padding: 1.5rem 1.25rem;
   box-sizing: border-box;
 }
+
+.main-content.admin-full {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}

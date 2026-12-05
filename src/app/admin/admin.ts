@@ -1,52 +1,21 @@
-import { Component, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  'https://cpnesludgctbcofcjhyr.supabase.co',
-  'sb_publishable_BUKhTPuclf25tBOi1LsXTQ_JqxDClQP'
-);
-
-export interface ContactMessage {
-  id: number;
-  created_at: string;
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
+import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-admin',
-  imports: [RouterLink],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './admin.html',
-  styleUrl: './admin.css'
+  styleUrl: './admin.css',
 })
-export class Admin implements OnInit {
-  protected readonly messages = signal<ContactMessage[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly errorMsg = signal('');
+export class Admin {
+  protected readonly year = new Date().getFullYear();
+  protected readonly sidebarOpen = signal(false);
 
-  ngOnInit(): void {
-    this.fetchMessages();
+  protected toggleSidebar(): void {
+    this.sidebarOpen.update((open) => !open);
   }
 
-  protected async fetchMessages(): Promise<void> {
-    this.loading.set(true);
-    this.errorMsg.set('');
-
-    const { data, error } = await supabase
-      .from('contact_messages')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    this.loading.set(false);
-
-    if (error) {
-      this.errorMsg.set(error.message);
-      return;
-    }
-
-    this.messages.set(data ?? []);
+  protected closeSidebar(): void {
+    this.sidebarOpen.set(false);
   }
 }

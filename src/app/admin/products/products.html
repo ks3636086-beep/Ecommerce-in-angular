@@ -1,0 +1,96 @@
+<section class="page-header">
+  <div>
+    <h1>Products</h1>
+    <p>Manage your store inventory—add, edit, or delete products.</p>
+  </div>
+  <a routerLink="/admin/add-product" class="btn-primary">+ Add Product</a>
+</section>
+
+@if (toastMsg()) {
+  <div class="toast-banner">{{ toastMsg() }}</div>
+}
+
+<section class="panel">
+  <div class="toolbar">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search products..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+    />
+
+    <div class="filter-pills">
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          class="pill-btn"
+          [class.active]="selectedCategory() === cat"
+          (click)="selectedCategory.set(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of filteredProducts(); track product.id) {
+          <tr>
+            <td>
+              <div class="prod-cell">
+                <img [src]="product.image" [alt]="product.name" class="prod-thumb" />
+                <div>
+                  <div class="prod-name">{{ product.name }}</div>
+                  <div class="prod-desc">{{ product.description }}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="cat-badge">{{ product.category }}</span></td>
+            <td>
+              <strong>₹{{ product.price }}</strong>
+              <span class="old-price">₹{{ product.originalPrice }}</span>
+            </td>
+            <td>
+              <span class="stock-pill" [class.low]="product.stock <= 5">
+                {{ product.stock }} left
+              </span>
+            </td>
+            <td>
+              <div class="action-btns">
+                <a
+                  [routerLink]="['/admin/edit-product', product.id]"
+                  class="edit-btn"
+                >
+                  Edit
+                </a>
+                <button
+                  type="button"
+                  class="delete-btn"
+                  (click)="deleteProduct(product)"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-cell">No products found. Click "+ Add Product" to create one.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

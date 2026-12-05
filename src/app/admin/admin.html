@@ -1,56 +1,103 @@
 <div class="admin-layout">
-  <aside class="admin-sidebar">
-    <div class="brand">Admin Panel</div>
-    <nav class="admin-nav">
-      <button type="button" class="nav-item active" (click)="fetchMessages()">
-        Messages ({{ messages().length }})
+  <!-- Left Sidebar -->
+  <aside class="admin-sidebar" [class.open]="sidebarOpen()">
+    <div class="sidebar-top">
+      <a routerLink="/admin/dashboard" class="sidebar-brand" (click)="closeSidebar()">
+        <span class="brand-badge">A</span>
+        <span>MyStore Admin</span>
+      </a>
+      <button
+        type="button"
+        class="close-sidebar-btn"
+        (click)="closeSidebar()"
+        aria-label="Close sidebar"
+      >
+        ✕
       </button>
-      <a routerLink="/" class="nav-item">View Website</a>
-      <a routerLink="/contact" class="nav-item">Contact Form</a>
+    </div>
+
+    <div class="sidebar-label">MENU</div>
+    <nav class="sidebar-nav">
+      <a
+        routerLink="/admin/dashboard"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/admin/orders" routerLinkActive="active" (click)="closeSidebar()">
+        <span>📦</span>
+        <span>Orders</span>
+      </a>
+      <a routerLink="/admin/products" routerLinkActive="active" (click)="closeSidebar()">
+        <span>🛍️</span>
+        <span>Products</span>
+      </a>
+      <a routerLink="/admin/add-product" routerLinkActive="active" (click)="closeSidebar()">
+        <span>➕</span>
+        <span>Add Product</span>
+      </a>
+      <a
+        routerLink="/admin/login"
+        routerLinkActive="active"
+        (click)="closeSidebar()"
+      >
+        <span>🔐</span>
+        <span>Admin Login</span>
+      </a>
     </nav>
+
+    <div class="sidebar-bottom">
+      <a routerLink="/" class="back-store-link" (click)="closeSidebar()">
+        ← Back to Store
+      </a>
+    </div>
   </aside>
 
-  <main class="admin-main">
+  <!-- Right Main Area -->
+  <div class="admin-main-wrap">
+    <!-- Top Navbar -->
     <header class="admin-topbar">
-      <h1>Contact Submissions</h1>
-      <button type="button" class="refresh-btn" (click)="fetchMessages()" [disabled]="loading()">
-        {{ loading() ? 'Refreshing...' : 'Refresh' }}
-      </button>
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="menu-btn"
+          (click)="toggleSidebar()"
+          aria-label="Toggle sidebar"
+        >
+          ☰
+        </button>
+        <input
+          type="search"
+          class="topbar-search"
+          placeholder="Search orders, products..."
+          aria-label="Search admin"
+        />
+      </div>
+
+      <div class="topbar-right">
+        <a routerLink="/" class="store-pill">View Store ↗</a>
+        <div class="admin-profile">
+          <span class="avatar">A</span>
+          <span class="profile-name">Admin</span>
+        </div>
+      </div>
     </header>
 
-    @if (loading()) {
-    <p class="status-text">Messages load ho rahe hain...</p>
-    } @else if (errorMsg()) {
-    <p class="error-text">Error: {{ errorMsg() }}</p>
-    } @else if (messages().length === 0) {
-    <p class="status-text">Abhi koi message nahi mila.</p>
-    } @else {
-    <div class="table-wrap">
-      <table class="msg-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Topic</th>
-            <th>Message</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of messages(); track item.id) {
-          <tr>
-            <td>{{ item.id }}</td>
-            <td><strong>{{ item.name }}</strong></td>
-            <td>{{ item.email }}</td>
-            <td><span class="badge">{{ item.subject }}</span></td>
-            <td class="msg-cell">{{ item.message }}</td>
-            <td>{{ item.created_at }}</td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-    }
-  </main>
+    <!-- Page Content -->
+    <main class="admin-content">
+      <router-outlet />
+    </main>
+
+    <!-- Admin Footer -->
+    <footer class="admin-footer">
+      <p>© {{ year }} MyStore Admin Panel</p>
+      <div class="footer-links">
+        <a routerLink="/admin/dashboard">Dashboard</a>
+        <a routerLink="/admin/login">Login</a>
+        <a routerLink="/">Storefront</a>
+      </div>
+    </footer>
+  </div>
 </div>
