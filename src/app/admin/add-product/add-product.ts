@@ -16,7 +16,7 @@ export class AddProduct implements OnInit {
 
   protected readonly editingId = signal<number | null>(null);
   protected readonly name = signal('');
-  protected readonly category = signal<'Electronics' | 'Fashion' | 'Accessories'>('Electronics');
+  protected readonly category = signal<string>('Electronics');
   protected readonly price = signal<number>(999);
   protected readonly originalPrice = signal<number>(1299);
   protected readonly stock = signal<number>(10);

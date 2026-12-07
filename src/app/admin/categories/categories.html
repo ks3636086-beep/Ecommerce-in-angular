@@ -1,0 +1,112 @@
+<section class="page-header">
+  <div>
+    <h1>Categories</h1>
+    <p>Upar form se category add/edit karein aur niche list dekhein.</p>
+  </div>
+</section>
+
+<!-- Top: Add / Edit Category Form -->
+<section class="panel section-gap">
+  <div class="panel-head">
+    <h2>{{ editingId() !== null ? 'Edit Category' : 'Add Category' }}</h2>
+    @if (editingId() !== null) {
+      <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel Edit</button>
+    }
+  </div>
+
+  <form class="cat-form" (submit)="onSaveCategory($event)">
+    <div class="field">
+      <label for="cat-name">Category Name</label>
+      <input
+        id="cat-name"
+        type="text"
+        placeholder="e.g. Electronics"
+        [ngModel]="catName()"
+        (ngModelChange)="catName.set($event)"
+        name="catName"
+      />
+    </div>
+
+    <div class="field">
+      <label for="cat-sub">Sub Name</label>
+      <input
+        id="cat-sub"
+        type="text"
+        placeholder="e.g. Earbuds"
+        [ngModel]="catSubName()"
+        (ngModelChange)="catSubName.set($event)"
+        name="catSubName"
+      />
+    </div>
+
+    <div class="field">
+      <label for="cat-pos">Position</label>
+      <input
+        id="cat-pos"
+        type="number"
+        min="1"
+        [ngModel]="catPosition()"
+        (ngModelChange)="catPosition.set($event)"
+        name="catPosition"
+      />
+    </div>
+
+    <button type="submit" class="btn-primary align-end">
+      {{ editingId() !== null ? 'Update Category' : 'Add Category' }}
+    </button>
+  </form>
+
+  @if (statusMsg()) {
+    <p class="info-msg">{{ statusMsg() }}</p>
+  }
+</section>
+
+<!-- Bottom: Categories List Table -->
+<section class="panel">
+  <div class="toolbar">
+    <h2>Categories List ({{ filteredCategories().length }})</h2>
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search categories..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+    />
+  </div>
+
+  <div class="table-wrap">
+    <table class="cat-table">
+      <thead>
+        <tr>
+          <th>Position</th>
+          <th>Category Name</th>
+          <th>Sub Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cat of filteredCategories(); track cat.id) {
+          <tr>
+            <td><span class="pos-badge">#{{ cat.position }}</span></td>
+            <td><strong>{{ cat.name }}</strong></td>
+            <td>{{ cat.subName }}</td>
+            <td>
+              <div class="action-btns">
+                <button type="button" class="edit-btn" (click)="onEditCategory(cat)">
+                  Edit
+                </button>
+                <button type="button" class="delete-btn" (click)="onDeleteCategory(cat)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="empty-cell">No categories found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
