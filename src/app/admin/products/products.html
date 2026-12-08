@@ -1,7 +1,7 @@
 <section class="page-header">
   <div>
     <h1>Products</h1>
-    <p>Upar form se product add/edit karein aur niche list dekhein.</p>
+    <p>Upar form se category-wise product add/edit karein aur niche list dekhein.</p>
   </div>
 </section>
 
@@ -10,7 +10,7 @@
   <div class="panel-head">
     <h2>{{ editingId() !== null ? 'Edit Product' : 'Add Product' }}</h2>
     @if (editingId() !== null) {
-      <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel Edit</button>
+    <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel Edit</button>
     }
   </div>
 
@@ -18,86 +18,84 @@
     <div class="prod-grid">
       <div class="field">
         <label for="prod-name">Product Name</label>
-        <input
-          id="prod-name"
-          type="text"
-          placeholder="e.g. Wireless Headphones"
-          [ngModel]="prodName()"
-          (ngModelChange)="prodName.set($event)"
-          name="prodName"
-        />
+        <input id="prod-name"
+               type="text"
+               placeholder="e.g. Running Shoes"
+               [ngModel]="prodName()"
+               (ngModelChange)="prodName.set($event)"
+               name="prodName" />
       </div>
 
       <div class="field">
-        <label for="prod-price">Price (₹)</label>
-        <input
-          id="prod-price"
-          type="number"
-          min="0"
-          [ngModel]="prodPrice()"
-          (ngModelChange)="prodPrice.set($event)"
-          name="prodPrice"
-        />
+        <label for="prod-price">MRP / Price (₹)</label>
+        <input id="prod-price"
+               type="number"
+               min="0"
+               [ngModel]="prodPrice()"
+               (ngModelChange)="prodPrice.set($event)"
+               name="prodPrice" />
+      </div>
+
+      <div class="field">
+        <label for="prod-sell-price">Sell Price (₹)</label>
+        <input id="prod-sell-price"
+               type="number"
+               min="0"
+               [ngModel]="prodSellPrice()"
+               (ngModelChange)="prodSellPrice.set($event)"
+               name="prodSellPrice" />
       </div>
 
       <div class="field">
         <label for="prod-cat">Category</label>
-        <select
-          id="prod-cat"
-          [ngModel]="prodCategory()"
-          (ngModelChange)="onCategoryChange($event)"
-          name="prodCategory"
-        >
+        <select id="prod-cat"
+                [ngModel]="prodCategory()"
+                (ngModelChange)="onCategoryChange($event)"
+                name="prodCategory">
+          <option value="">Select Category</option>
           @for (c of uniqueCategoryNames(); track c) {
-            <option [value]="c">{{ c }}</option>
+          <option [value]="c">{{ c }}</option>
           }
         </select>
       </div>
 
       <div class="field">
         <label for="prod-sub">Sub Category</label>
-        <select
-          id="prod-sub"
-          [ngModel]="prodSubCategory()"
-          (ngModelChange)="prodSubCategory.set($event)"
-          name="prodSubCategory"
-        >
+        <select id="prod-sub"
+                [ngModel]="prodSubCategory()"
+                (ngModelChange)="prodSubCategory.set($event)"
+                name="prodSubCategory">
+          <option value="">Select Sub Category</option>
           @for (sub of subCategoriesForSelected(); track sub) {
-            <option [value]="sub">{{ sub }}</option>
+          <option [value]="sub">{{ sub }}</option>
           }
         </select>
       </div>
 
       <div class="field">
-        <label for="prod-photo">Photo (Upload or Sample)</label>
-        <div class="photo-inputs">
-          <input
-            id="prod-photo"
-            type="file"
-            accept="image/*"
-            (change)="onPhotoFileSelected($event)"
-          />
-          <select
-            [ngModel]="prodImage()"
-            (ngModelChange)="prodImage.set($event)"
-            name="prodImage"
-            aria-label="Sample product image"
-          >
-            @for (img of sampleImages; track img.path) {
-              <option [value]="img.path">{{ img.label }}</option>
-            }
-          </select>
-        </div>
+        <label for="prod-seller">Seller Name</label>
+        <input id="prod-seller"
+               type="text"
+               placeholder="e.g. VatsCure / Store"
+               [ngModel]="prodSeller()"
+               (ngModelChange)="prodSeller.set($event)"
+               name="prodSeller" />
+      </div>
+
+      <div class="field">
+        <label for="prod-photo">Product Photo</label>
+        <input id="prod-photo"
+               type="file"
+               accept="image/*"
+               (change)="onPhotoFileSelected($event)" />
       </div>
 
       <div class="field">
         <label for="prod-status">Status</label>
-        <select
-          id="prod-status"
-          [ngModel]="prodStatus()"
-          (ngModelChange)="prodStatus.set($event)"
-          name="prodStatus"
-        >
+        <select id="prod-status"
+                [ngModel]="prodStatus()"
+                (ngModelChange)="prodStatus.set($event)"
+                name="prodStatus">
           <option value="Active">Active</option>
           <option value="Inactive">Inactive</option>
         </select>
@@ -107,26 +105,26 @@
     <div class="field-row-bottom">
       <div class="field flex-1">
         <label for="prod-desc">Description</label>
-        <textarea
-          id="prod-desc"
-          rows="2"
-          placeholder="Short product description..."
-          [ngModel]="prodDesc()"
-          (ngModelChange)="prodDesc.set($event)"
-          name="prodDesc"
-        ></textarea>
+        <textarea id="prod-desc"
+                  rows="2"
+                  placeholder="Short product description..."
+                  [ngModel]="prodDesc()"
+                  (ngModelChange)="prodDesc.set($event)"
+                  name="prodDesc"></textarea>
       </div>
 
-      <img [src]="prodImage()" alt="Preview" class="form-preview-img" />
+      @if (prodPhotoUrl()) {
+      <img [src]="prodPhotoUrl()" alt="Preview" class="form-preview-img" />
+      }
 
-      <button type="submit" class="btn-primary align-end">
-        {{ editingId() !== null ? 'Update Product' : 'Add Product' }}
+      <button type="submit" class="btn-primary align-end" [disabled]="isSaving()">
+        {{ isSaving() ? 'Saving...' : (editingId() !== null ? 'Update Product' : 'Add Product') }}
       </button>
     </div>
   </form>
 
   @if (prodMsg()) {
-    <p class="info-msg">{{ prodMsg() }}</p>
+  <p class="info-msg">{{ prodMsg() }}</p>
   }
 </section>
 
@@ -135,23 +133,20 @@
   <div class="toolbar">
     <h2>Products List ({{ filteredProducts().length }})</h2>
     <div class="toolbar-right">
-      <input
-        type="search"
-        class="search-input"
-        placeholder="Search products..."
-        [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
-      />
+      <input type="search"
+             class="search-input"
+             placeholder="Search products..."
+             [ngModel]="searchQuery()"
+             (ngModelChange)="searchQuery.set($event)"
+             name="searchQuery" />
       <div class="filter-pills">
         @for (cat of filterCategories(); track cat) {
-          <button
-            type="button"
-            class="pill-btn"
-            [class.active]="selectedFilterCategory() === cat"
-            (click)="selectedFilterCategory.set(cat)"
-          >
-            {{ cat }}
-          </button>
+        <button type="button"
+                class="pill-btn"
+                [class.active]="selectedFilterCategory() === cat"
+                (click)="selectedFilterCategory.set(cat)">
+          {{ cat }}
+        </button>
         }
       </div>
     </div>
@@ -170,46 +165,51 @@
       </thead>
       <tbody>
         @for (product of filteredProducts(); track product.id) {
-          <tr>
-            <td>
-              <div class="prod-cell">
-                <img [src]="product.image" [alt]="product.name" class="prod-thumb" />
-                <div>
-                  <div class="prod-name">{{ product.name }}</div>
-                  <div class="prod-desc">{{ product.description }}</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <span class="cat-badge">{{ product.category }}</span>
-              @if (product.subCategory) {
-                <div class="sub-text">{{ product.subCategory }}</div>
+        <tr>
+          <td>
+            <div class="prod-cell">
+              @if (product.product_photo) {
+              <img [src]="product.product_photo" [alt]="product.productname" class="prod-thumb" />
               }
-            </td>
-            <td><strong>₹{{ product.price }}</strong></td>
-            <td>
-              <span
-                class="status-pill"
-                [class.inactive]="product.status === 'Inactive'"
-              >
-                {{ product.status ?? 'Active' }}
-              </span>
-            </td>
-            <td>
-              <div class="action-btns">
-                <button type="button" class="edit-btn" (click)="onEditProduct(product)">
-                  Edit
-                </button>
-                <button type="button" class="delete-btn" (click)="onDeleteProduct(product)">
-                  Delete
-                </button>
+              <div>
+                <div class="prod-name">{{ product.productname }}</div>
+                <div class="prod-desc">{{ product.product_description }}</div>
               </div>
-            </td>
-          </tr>
+            </div>
+          </td>
+          <td>
+            <span class="cat-badge">{{ product.product_category }}</span>
+            @if (product.productsub_category) {
+            <div class="sub-text">{{ product.productsub_category }}</div>
+            }
+          </td>
+          <td>
+            <strong>₹{{ product.product_sell_price || product.product_price }}</strong>
+            @if (product.product_sell_price && product.product_price !== product.product_sell_price) {
+            <div class="sub-text">MRP: ₹{{ product.product_price }}</div>
+            }
+          </td>
+          <td>
+            <span class="status-pill"
+                  [class.inactive]="product.publish_status === 'Inactive'">
+              {{ product.publish_status || 'Active' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="edit-btn" (click)="onEditProduct(product)">
+                Edit
+              </button>
+              <button type="button" class="delete-btn" (click)="onDeleteProduct(product)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
         } @empty {
-          <tr>
-            <td colspan="5" class="empty-cell">No products found.</td>
-          </tr>
+        <tr>
+          <td colspan="5" class="empty-cell">No products found.</td>
+        </tr>
         }
       </tbody>
     </table>

@@ -14,84 +14,59 @@
 </section>
 
 @if (actionMsg()) {
-  <div class="info-banner">{{ actionMsg() }}</div>
+<div class="info-banner">{{ actionMsg() }}</div>
 }
 
 <!-- Stat Cards -->
 <section class="stats-grid">
   @for (stat of stats; track stat.label) {
-    <div class="stat-card">
-      <span class="stat-label">{{ stat.label }}</span>
-      <strong class="stat-value">{{ stat.value }}</strong>
-      <span class="stat-note">{{ stat.note }}</span>
-    </div>
+  <div class="stat-card">
+    <span class="stat-label">{{ stat.label }}</span>
+    <strong class="stat-value">{{ stat.value }}</strong>
+    <span class="stat-note">{{ stat.note }}</span>
+  </div>
   }
 </section>
 
-<!-- Main Content Grid -->
-<section class="dash-grid">
-  <!-- Recent Orders Table -->
-  <div id="orders" class="panel">
-    <div class="panel-header">
-      <h2>Recent Orders</h2>
-      <span class="panel-tag">Last 4 orders</span>
-    </div>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Product</th>
-            <th>Amount</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (order of recentOrders; track order.id) {
-            <tr>
-              <td><strong>{{ order.id }}</strong></td>
-              <td>{{ order.customer }}</td>
-              <td>{{ order.product }}</td>
-              <td>{{ order.amount }}</td>
-              <td>
-                <span
-                  class="status-pill"
-                  [class.delivered]="order.status === 'Delivered'"
-                  [class.shipped]="order.status === 'Shipped'"
-                  [class.pending]="order.status === 'Pending'"
-                >
-                  {{ order.status }}
-                </span>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+ 
+
+<!-- Contact Messages Panel -->
+<section id="messages" class="panel" style="margin-top: 20px;">
+  <div class="panel-header">
+    <h2>Contact Messages</h2>
+    <span class="panel-tag">{{ contactMessages().length }} total</span>
   </div>
 
-  <!-- Top Products -->
-  <div id="products" class="panel">
-    <div class="panel-header">
-      <h2>Top Products</h2>
-      <span class="panel-tag">Inventory</span>
-    </div>
-    <div class="product-list">
-      @for (item of topProducts; track item.name) {
-        <div class="product-row">
-          <div>
-            <div class="product-name">{{ item.name }}</div>
-            <div class="product-cat">{{ item.category }}</div>
-          </div>
-          <div class="product-right">
-            <strong>{{ item.price }}</strong>
-            <span class="stock-tag" [class.low]="item.stock === 'Low Stock'">
-              {{ item.stock }}
-            </span>
-          </div>
-        </div>
-      }
-    </div>
+  @if (isLoadingMessages()) {
+  <p>Loading messages...</p>
+  } @else if (messagesError()) {
+  <p style="color: crimson;">Error: {{ messagesError() }}</p>
+  } @else if (contactMessages().length === 0) {
+  <p>No contact messages found.</p>
+  } @else {
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (msg of contactMessages(); track msg.id) {
+        <tr>
+          <td><strong>#{{ msg.id }}</strong></td>
+          <td>{{ msg.name }}</td>
+          <td>{{ msg.email }}</td>
+          <td>{{ msg.subject }}</td>
+          <td>{{ msg.message }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
   </div>
+  }
 </section>

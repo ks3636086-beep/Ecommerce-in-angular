@@ -1,11 +1,9 @@
+import { supabase } from '../supabase';
+
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { createClient } from '@supabase/supabase-js';
+ 
 
-const supabase = createClient(
-  'https://cpnesludgctbcofcjhyr.supabase.co',
-  'sb_publishable_BUKhTPuclf25tBOi1LsXTQ_JqxDClQP'
-);
 
 @Component({
   selector: 'app-contact',

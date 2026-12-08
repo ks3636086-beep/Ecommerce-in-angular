@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { supabase } from '../../supabase'; // path apne folder level ke hisaab se check kar lein (jaise ../supabase ya ../../supabase)
 
 interface StatCard {
   label: string;
@@ -22,14 +23,26 @@ interface QuickProduct {
   stock: string;
 }
 
+interface ContactMessage {
+  id: number;
+  created_at: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
   protected readonly actionMsg = signal('');
+  protected readonly contactMessages = signal<ContactMessage[]>([]);
+  protected readonly isLoadingMessages = signal(false);
+  protected readonly messagesError = signal('');
 
   protected readonly stats: StatCard[] = [
     { label: 'Total Sales', value: '₹48,250', note: '+12% this month' },
@@ -75,6 +88,30 @@ export class Dashboard {
     { name: 'Everyday Laptop Backpack', category: 'Fashion', price: '₹1,499', stock: 'Low Stock' },
     { name: 'Polarized Sunglasses', category: 'Accessories', price: '₹799', stock: 'In Stock' },
   ];
+
+  async ngOnInit(): Promise<void> {
+    await this.loadContactMessages();
+  }
+
+  protected async loadContactMessages(): Promise<void> {
+    this.isLoadingMessages.set(true);
+    this.messagesError.set('');
+
+    const { data, error } = await supabase
+      .from('contact_messages')
+      .select('id, created_at, name, email, subject, message')
+      .order('id', { ascending: false });
+
+    this.isLoadingMessages.set(false);
+
+    if (error) {
+      console.error('Error loading messages:', error.message);
+      this.messagesError.set(error.message);
+      return;
+    }
+
+    this.contactMessages.set(data ?? []);
+  }
 
   protected onQuickAction(label: string): void {
     this.actionMsg.set(`UI Preview: "${label}" clicked.`);

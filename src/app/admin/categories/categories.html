@@ -1,7 +1,7 @@
 <section class="page-header">
   <div>
     <h1>Categories</h1>
-    <p>Upar form se category add/edit karein aur niche list dekhein.</p>
+    <p>Upar form se category + photo add/edit karein aur niche list dekhein.</p>
   </div>
 </section>
 
@@ -10,54 +10,69 @@
   <div class="panel-head">
     <h2>{{ editingId() !== null ? 'Edit Category' : 'Add Category' }}</h2>
     @if (editingId() !== null) {
-      <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel Edit</button>
+    <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancel Edit</button>
     }
   </div>
 
   <form class="cat-form" (submit)="onSaveCategory($event)">
     <div class="field">
       <label for="cat-name">Category Name</label>
-      <input
-        id="cat-name"
-        type="text"
-        placeholder="e.g. Electronics"
-        [ngModel]="catName()"
-        (ngModelChange)="catName.set($event)"
-        name="catName"
-      />
+      <input id="cat-name"
+             type="text"
+             placeholder="e.g. Tablets"
+             [ngModel]="catName()"
+             (ngModelChange)="catName.set($event)"
+             name="catName" />
     </div>
 
     <div class="field">
       <label for="cat-sub">Sub Name</label>
-      <input
-        id="cat-sub"
-        type="text"
-        placeholder="e.g. Earbuds"
-        [ngModel]="catSubName()"
-        (ngModelChange)="catSubName.set($event)"
-        name="catSubName"
-      />
+      <input id="cat-sub"
+             type="text"
+             placeholder="e.g. Fever & Pain"
+             [ngModel]="catSubName()"
+             (ngModelChange)="catSubName.set($event)"
+             name="catSubName" />
     </div>
 
     <div class="field">
-      <label for="cat-pos">Position</label>
-      <input
-        id="cat-pos"
-        type="number"
-        min="1"
-        [ngModel]="catPosition()"
-        (ngModelChange)="catPosition.set($event)"
-        name="catPosition"
-      />
+      <label for="cat-pos">Order No</label>
+      <input id="cat-pos"
+             type="text"
+             [ngModel]="catOrderNo()"
+             (ngModelChange)="catOrderNo.set($event)"
+             name="catOrderNo" />
     </div>
 
-    <button type="submit" class="btn-primary align-end">
-      {{ editingId() !== null ? 'Update Category' : 'Add Category' }}
+    <div class="field">
+      <label for="cat-status">Status</label>
+      <select id="cat-status"
+              [ngModel]="catStatus()"
+              (ngModelChange)="catStatus.set($event)"
+              name="catStatus">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="cat-photo">Category Photo</label>
+      <input id="cat-photo"
+             type="file"
+             accept="image/*"
+             (change)="onFileChange($event)" />
+      @if (catPhotoUrl()) {
+      <img [src]="catPhotoUrl()" alt="Preview" style="width: 48px; height: 48px; object-fit: cover; margin-top: 6px; border-radius: 6px;" />
+      }
+    </div>
+
+    <button type="submit" class="btn-primary align-end" [disabled]="isSaving()">
+      {{ isSaving() ? 'Saving...' : (editingId() !== null ? 'Update Category' : 'Add Category') }}
     </button>
   </form>
 
   @if (statusMsg()) {
-    <p class="info-msg">{{ statusMsg() }}</p>
+  <p class="info-msg">{{ statusMsg() }}</p>
   }
 </section>
 
@@ -65,46 +80,55 @@
 <section class="panel">
   <div class="toolbar">
     <h2>Categories List ({{ filteredCategories().length }})</h2>
-    <input
-      type="search"
-      class="search-input"
-      placeholder="Search categories..."
-      [ngModel]="searchQuery()"
-      (ngModelChange)="searchQuery.set($event)"
-    />
+    <input type="search"
+           class="search-input"
+           placeholder="Search categories..."
+           [ngModel]="searchQuery()"
+           (ngModelChange)="searchQuery.set($event)"
+           name="searchQuery" />
   </div>
 
   <div class="table-wrap">
     <table class="cat-table">
       <thead>
         <tr>
-          <th>Position</th>
-          <th>Category Name</th>
-          <th>Sub Name</th>
+          <th>Order No</th>
+          <th>Photo</th>
+          <th>Category</th>
+          <th>Subcategory</th>
+          <th>Status</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         @for (cat of filteredCategories(); track cat.id) {
-          <tr>
-            <td><span class="pos-badge">#{{ cat.position }}</span></td>
-            <td><strong>{{ cat.name }}</strong></td>
-            <td>{{ cat.subName }}</td>
-            <td>
-              <div class="action-btns">
-                <button type="button" class="edit-btn" (click)="onEditCategory(cat)">
-                  Edit
-                </button>
-                <button type="button" class="delete-btn" (click)="onDeleteCategory(cat)">
-                  Delete
-                </button>
-              </div>
-            </td>
-          </tr>
+        <tr>
+          <td><span class="pos-badge">#{{ cat.category_orderno }}</span></td>
+          <td>
+            @if (cat.category_photo) {
+            <img [src]="cat.category_photo" [alt]="cat.category" style="width: 42px; height: 42px; object-fit: cover; border-radius: 6px;" />
+            } @else {
+            <span>—</span>
+            }
+          </td>
+          <td><strong>{{ cat.category }}</strong></td>
+          <td>{{ cat.subcategory }}</td>
+          <td>{{ cat.category_status }}</td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="edit-btn" (click)="onEditCategory(cat)">
+                Edit
+              </button>
+              <button type="button" class="delete-btn" (click)="onDeleteCategory(cat)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
         } @empty {
-          <tr>
-            <td colspan="4" class="empty-cell">No categories found.</td>
-          </tr>
+        <tr>
+          <td colspan="6" class="empty-cell">No categories found.</td>
+        </tr>
         }
       </tbody>
     </table>
