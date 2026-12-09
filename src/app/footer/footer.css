@@ -1,99 +1,219 @@
-.footer {
-  background: #0f172a;
-  color: #cbd5e1;
-  border-top: 1px solid #1e293b;
-  margin-top: auto;
+.footer-wrap {
+  background: #fcf4ec;
+  padding-top: 2rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.footer-container {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 2.5rem 2rem 1.75rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
+/* 1. Newsletter Pill Bar */
+.newsletter-bar-wrap {
+  padding: 1.5rem 3.5rem 1.25rem;
 }
 
-.footer-brand {
-  display: inline-block;
+.newsletter-bar {
+  background: #422211;
+  color: #fcf4ec;
+  border-radius: 999px;
+  padding: 0 1.25rem 0 2.75rem;
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.nl-title {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nl-form {
+  flex: 1;
+  max-width: 470px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.25rem;
+}
+
+.nl-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  color: #361f12;
+  outline: none;
+}
+
+.nl-form button {
+  background: #422211;
   color: #ffffff;
-  text-decoration: none;
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 0.6rem;
+  border: 1px solid #6b4128;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.footer-col p {
-  margin: 0 0 0.75rem;
-  font-size: 0.9rem;
-  color: #94a3b8;
-  line-height: 1.5;
+.nl-art {
+  height: 116px;
+  width: auto;
+  margin: -24px 0 -4px;
+  border-radius: 0 60px 60px 0;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 94%, transparent 100%);
+}
+
+.sub-msg {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: #8b4a24;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* 2. Wavy Chocolate Band */
+.wave-svg {
+  display: block;
+  width: 100%;
+  height: 46px;
+}
+
+.footer-body {
+  background: #422211;
+  color: #f3e6d8;
+  padding: 1.75rem 3.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-logo-img {
+  height: 58px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 54px;
+  background: rgba(252, 244, 236, 0.25);
+}
+
+.brand-motto {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #e6d2bf;
 }
 
 .footer-col h3 {
   margin: 0 0 0.85rem;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  font-weight: 600;
   color: #ffffff;
 }
 
 .footer-col a {
   display: block;
-  color: #cbd5e1;
+  color: #d8c3af;
   text-decoration: none;
-  font-size: 0.9rem;
-  margin-bottom: 0.5rem;
+  font-size: 0.86rem;
+  margin-bottom: 0.48rem;
+  transition: color 0.2s;
 }
 
-  .footer-col a:hover {
-    color: #38bdf8;
-  }
-
-.newsletter-form {
-  display: flex;
-  gap: 0.4rem;
+.footer-col a:hover {
+  color: #f3c499;
 }
 
-  .newsletter-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.5rem 0.65rem;
-    border-radius: 6px;
-    border: 1px solid #334155;
-    background: #1e293b;
-    color: #ffffff;
-    font-size: 0.85rem;
-    outline: none;
-  }
-
-  .newsletter-form button {
-    background: #38bdf8;
-    color: #0f172a;
-    border: none;
-    border-radius: 6px;
-    padding: 0.5rem 0.8rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-
-    .newsletter-form button:hover {
-      background: #7dd3fc;
-    }
-
-.sub-msg {
-  margin-top: 0.5rem !important;
-  color: #34d399 !important;
-  font-size: 0.82rem !important;
-}
-
-.footer-bottom {
-  border-top: 1px solid #1e293b;
-  text-align: center;
-  padding: 1rem 1.25rem;
+.visit-line {
+  margin: 0 0 0.5rem;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #d8c3af;
+  line-height: 1.45;
 }
 
-  .footer-bottom p {
-    margin: 0;
-  }
+.social-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.social-row a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(252, 244, 236, 0.4);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* 3. Bottom Floor */
+.footer-floor {
+  padding: 0 3.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.floor-croissant {
+  height: 68px;
+  width: auto;
+  margin-top: -32px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 8px 12px rgba(54, 31, 18, 0.2));
+}
+
+.floor-copy {
+  font-size: 0.82rem;
+  color: #8b6d5c;
+}
+
+.top-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #d9c2ae;
+  background: #fcf4ec;
+  color: #361f12;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+@media (max-width: 980px) {
+  .newsletter-bar { border-radius: 24px; flex-wrap: wrap; justify-content: center; padding: 1.25rem; }
+  .nl-art { display: none; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .newsletter-bar-wrap, .footer-body, .footer-floor { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .brand-block { flex-direction: column; align-items: flex-start; }
+  .brand-divider { display: none; }
+}

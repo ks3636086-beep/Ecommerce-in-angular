@@ -1,42 +1,109 @@
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-col brand-col">
-      <a routerLink="/" class="footer-brand">MyStore</a>
-      <p>Quality products, fast delivery, and reliable shopping experience.</p>
-    </div>
+<footer class="footer-wrap">
+  <!-- 1. Top Newsletter Pill Bar -->
+  <div class="newsletter-bar-wrap">
+    <div class="newsletter-bar">
+      <div class="nl-title">
+        Stay Sweet,<br />
+        Stay Updated
+      </div>
 
-    <div class="footer-col">
-      <h3>Quick Links</h3>
-      <a routerLink="/">Home</a>
-      <a routerLink="/about">About Us</a>
-      <a routerLink="/contact">Contact</a>
-    </div>
-
-    <div class="footer-col">
-      <h3>Categories</h3>
-      <a routerLink="/">Electronics</a>
-      <a routerLink="/">Fashion & Apparel</a>
-      <a routerLink="/">Home & Kitchen</a>
-    </div>
-
-    <div class="footer-col">
-      <h3>Newsletter</h3>
-      <p>Get updates on new arrivals and offers.</p>
-      <form class="newsletter-form" (submit)="onNewsletterSubmit($event)">
-        <input type="email"
-               placeholder="Enter your email"
-               [value]="email()"
-               (input)="email.set($any($event.target).value)"
-               required />
-        <button type="submit">Subscribe</button>
+      <form class="nl-form" (submit)="onNewsletterSubmit($event)">
+        <input
+          type="email"
+          placeholder="Enter your email address"
+          [value]="email()"
+          (input)="email.set($any($event.target).value)"
+          required
+        />
+        <button type="submit">Subscribe →</button>
       </form>
-      @if (subscribed()) {
-      <p class="sub-msg">Subscribed! Updates yahan aayengi.</p>
-      }
+
+      <img
+        src="/images/footer-coffee.jpg"
+        alt="Latte and pink macaron"
+        class="nl-art"
+      />
     </div>
+    @if (subscribed()) {
+      <p class="sub-msg">Thank you! Sweet updates aapko milte rahenge.</p>
+    }
   </div>
 
-  <div class="footer-bottom">
-    <p>© {{ year }} MyStore. All rights reserved.</p>
+  <!-- 2. Wavy Chocolate Footer -->
+  <div class="wave-band">
+    <svg class="wave-svg wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C240,0 420,65 720,30 C1020,-5 1200,55 1440,25 L1440,70 L0,70 Z" fill="#422211" />
+    </svg>
+
+    <div class="footer-body">
+      <div class="footer-grid">
+        <!-- Brand + Tagline -->
+        <div class="brand-block">
+          <a routerLink="/" class="brand-logo-link">
+            <img
+              src="/images/bake-break-logo.png"
+              alt="Bake Break Bakery & Desserts"
+              class="footer-logo-img"
+            />
+          </a>
+          <div class="brand-divider"></div>
+          <p class="brand-motto">
+            Life is sweeter<br />
+            at Bake Break
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <a routerLink="/">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#specials">Our Specials</a>
+          <a routerLink="/about">Our Story</a>
+          <a routerLink="/contact">Contact</a>
+        </div>
+
+        <!-- Help & Support -->
+        <div class="footer-col">
+          <h3>Help &amp; Support</h3>
+          <a routerLink="/contact">FAQ</a>
+          <a routerLink="/about">Terms &amp; Conditions</a>
+          <a routerLink="/about">Privacy Policy</a>
+          <a routerLink="/about">Shipping Policy</a>
+        </div>
+
+        <!-- Visit Us -->
+        <div class="footer-col">
+          <h3>Visit Us</h3>
+          <p class="visit-line">📍 123 Bakery Lane,<br />Ludhiana, PB</p>
+          <p class="visit-line">📞 +91 98765 43210</p>
+          <p class="visit-line">🕒 Mon - Sun: 8 AM - 10 PM</p>
+        </div>
+
+        <!-- Follow Us -->
+        <div class="footer-col">
+          <h3>Follow Us</h3>
+          <div class="social-row">
+            <a href="#top" (click)="scrollToTop(); $event.preventDefault()" aria-label="Instagram">IG</a>
+            <a href="#top" (click)="scrollToTop(); $event.preventDefault()" aria-label="Facebook">f</a>
+            <a href="#top" (click)="scrollToTop(); $event.preventDefault()" aria-label="Pinterest">P</a>
+            <a href="#top" (click)="scrollToTop(); $event.preventDefault()" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="wave-svg wave-bottom" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,15 C280,75 560,5 860,45 C1140,80 1320,10 1440,35 L1440,0 L0,0 Z" fill="#422211" />
+    </svg>
+  </div>
+
+  <!-- 3. Bottom Croissant + Scroll-to-Top Strip -->
+  <div class="footer-floor">
+    <img src="/images/hero-croissant.png" alt="Fresh croissant" class="floor-croissant" />
+    <span class="floor-copy">© {{ year }} Bake Break Bakery &amp; Desserts</span>
+    <button type="button" class="top-btn" (click)="scrollToTop()" aria-label="Back to top">
+      ↑
+    </button>
   </div>
 </footer>

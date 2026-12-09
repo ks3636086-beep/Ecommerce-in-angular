@@ -14,26 +14,26 @@ import { RouterLink } from '@angular/router';
 export class Contact {
   protected readonly name = signal('');
   protected readonly email = signal('');
-  protected readonly subject = signal('Order Support');
+  protected readonly subject = signal('Custom Cake Order');
   protected readonly message = signal('');
   protected readonly submitted = signal(false);
   protected readonly isSubmitting = signal(false);
 
   protected readonly contactCards = [
     {
-      title: 'Email Support',
-      value: 'support@mystore.example',
-      note: 'Replies within 24 business hours'
+      title: 'Bakery Email',
+      value: 'hello@bakebreak.demo',
+      note: 'Replies within 2 business hours'
     },
     {
       title: 'Phone & WhatsApp',
       value: '+91 98765 43210',
-      note: 'Mon – Sat, 9:00 AM – 7:00 PM'
+      note: 'Mon – Sun, 8:00 AM – 10:00 PM'
     },
     {
-      title: 'Store & Office',
-      value: 'Civil Lines, Gorakhpur, UP',
-      note: 'Visit by appointment for bulk orders'
+      title: 'Visit Our Bakery',
+      value: '123 Bakery Lane, Ludhiana, PB',
+      note: 'Fresh batches ready every morning'
     }
   ];
 

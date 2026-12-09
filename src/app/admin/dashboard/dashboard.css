@@ -8,14 +8,15 @@
 }
 
 .dash-header h1 {
+  font-family: Georgia, serif;
   margin: 0 0 0.25rem;
-  font-size: 1.55rem;
-  color: #0f172a;
+  font-size: 1.6rem;
+  color: #361f12;
 }
 
 .dash-header p {
   margin: 0;
-  color: #64748b;
+  color: #6d5243;
   font-size: 0.92rem;
 }
 
@@ -43,8 +44,8 @@
 
 .stat-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid #efe1d4;
+  border-radius: 14px;
   padding: 1.15rem;
   display: flex;
   flex-direction: column;
@@ -53,18 +54,18 @@
 
 .stat-label {
   font-size: 0.85rem;
-  color: #64748b;
+  color: #6d5243;
 }
 
 .stat-value {
-  font-size: 1.5rem;
-  color: #0f172a;
+  font-size: 1.55rem;
+  color: #361f12;
 }
 
 .stat-note {
   font-size: 0.8rem;
-  color: #16a34a;
-  font-weight: 500;
+  color: #c97b42;
+  font-weight: 600;
 }
 
 .dash-grid {
@@ -75,8 +76,8 @@
 
 .panel {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid #efe1d4;
+  border-radius: 14px;
   padding: 1.25rem;
 }
 

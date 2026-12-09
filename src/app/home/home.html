@@ -1,164 +1,259 @@
-<!-- 1. Hero Banner -->
-<section class="hero">
-  <div class="hero-text">
-    <span class="hero-tag">New Season Collection</span>
-    <h1>Everyday Essentials, Simply Better</h1>
-    <p>
-      Discover quality gadgets, fashion, and accessories at honest prices. Built as a clean
-      Angular e-commerce starter for learning.
-    </p>
-    <div class="hero-actions">
-      <a href="#products" class="btn-primary">Shop Now</a>
-      <a href="#deals" class="btn-secondary">View Deals</a>
-    </div>
-  </div>
-  <div class="hero-image-wrap">
-    <img src="/images/hero-banner.jpg" alt="Featured lifestyle products" class="hero-image" />
-  </div>
-</section>
+<div class="bakery-home">
+  <!-- 1. Hero Section -->
+  <section class="hero anim-fade">
+    <div class="hero-left">
+      <div class="eyebrow-row">
+        <span class="eyebrow-text">SWEETNESS IN EVERY BITE</span>
+        <span class="eyebrow-line"></span>
+      </div>
 
-<!-- 2. Shop by Category -->
-<section id="categories" class="section">
-  <div class="section-header">
-    <h2>Shop by Category</h2>
-    <p>Click a category to filter the products below</p>
-  </div>
-  <div class="category-grid">
-    <button type="button" class="category-card" (click)="selectCategory('All')">
-      <span class="cat-icon">🛍️</span>
-      <span class="cat-title">All Products</span>
-      <span class="cat-sub">6 items</span>
-    </button>
-    <button type="button" class="category-card" (click)="selectCategory('Electronics')">
-      <span class="cat-icon">🎧</span>
-      <span class="cat-title">Electronics</span>
-      <span class="cat-sub">Audio &amp; Watches</span>
-    </button>
-    <button type="button" class="category-card" (click)="selectCategory('Fashion')">
-      <span class="cat-icon">👟</span>
-      <span class="cat-title">Fashion</span>
-      <span class="cat-sub">Shoes &amp; Bags</span>
-    </button>
-    <button type="button" class="category-card" (click)="selectCategory('Accessories')">
-      <span class="cat-icon">🕶️</span>
-      <span class="cat-title">Accessories</span>
-      <span class="cat-sub">Daily Carry</span>
-    </button>
-  </div>
-</section>
+      <h1>
+        Baked<br />
+        with Love
+      </h1>
 
-<!-- 3. Featured Products -->
-<section id="products" class="section">
-  <div class="products-topbar">
-    <div>
-      <h2>Featured Products</h2>
-      <p class="section-sub">Showing {{ filteredProducts().length }} products</p>
+      <p class="hero-desc">
+        A delightful range of cakes, pastries and more, crafted to make your moments sweeter.
+      </p>
+
+      <a href="#specials" class="hero-cta">Explore Our Menu →</a>
     </div>
 
-    <div class="products-controls">
-      <input
-        type="search"
-        class="search-input"
-        placeholder="Search products..."
-        [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
-      />
-      <div class="filter-tabs">
-        @for (cat of categories; track cat) {
+    <div class="hero-right">
+      <div class="hero-stage">
+        <div class="stage-arch" aria-hidden="true"></div>
+        <div class="stage-arch-sm" aria-hidden="true"></div>
+        <div class="stage-ring" aria-hidden="true"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+
+        <div class="podium podium-cupcake">
+          <img src="/images/hero-cupcake.png" alt="Swirled vanilla cupcake" class="food-img food-cupcake" />
+          <div class="pedestal"></div>
+        </div>
+
+        <div class="podium podium-croissant">
+          <img src="/images/hero-croissant.png" alt="Golden butter croissant" class="food-img food-croissant" />
+          <div class="pedestal"></div>
+        </div>
+
+        <div class="podium podium-cake">
+          <img src="/images/hero-cake.png" alt="Layered chocolate truffle cake" class="food-img food-cake" />
+          <div class="pedestal"></div>
+        </div>
+
+        <span class="truffle-dot td-1" aria-hidden="true"></span>
+        <span class="truffle-dot td-2" aria-hidden="true"></span>
+        <span class="truffle-dot td-3" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Our Specials / Category Section -->
+  <section id="specials" class="specials-section anim-fade delay-1">
+    <div class="specials-head">
+      <div>
+        <h2>Our Specials</h2>
+        <p>Handpicked favourites, loved by everyone.</p>
+      </div>
+
+      <div class="arrow-controls">
+        <button type="button" class="circle-arrow" (click)="rotateSpecials(-1)" aria-label="Previous">←</button>
+        <button type="button" class="circle-arrow" (click)="rotateSpecials(1)" aria-label="Next">→</button>
+      </div>
+    </div>
+
+    @if (addedMsg()) {
+    <div class="toast-msg">{{ addedMsg() }}</div>
+    }
+
+    <div class="specials-grid">
+      @for (item of specials(); track item.id) {
+      <article class="special-card">
+        <div class="arch-box">
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+
+        <div class="card-bottom">
+          <div class="card-text">
+            <h3>{{ item.name }}</h3>
+            <span class="card-sub">{{ item.subtitle }}</span>
+            @if (item.price) {
+            <strong class="card-price">{{ item.price }}</strong>
+            }
+          </div>
+
+          <button type="button"
+                  class="mini-cart-btn"
+                  (click)="addToCart(item)"
+                  aria-label="Add to cart">
+            🛒
+          </button>
+        </div>
+      </article>
+      }
+    </div>
+  </section>
+
+  <!-- 3. Our Menu Showcase -->
+  <section id="menu" class="our-menu anim-fade delay-2">
+    <div class="menu-head">
+      <div>
+        <h2>Our Menu</h2>
+        <p>Find your favourite treat.</p>
+      </div>
+
+      <div class="menu-tabs">
+        @for (tab of menuTabs; track tab) {
           <button
             type="button"
-            class="filter-tab"
-            [class.active]="selectedCategory() === cat"
-            (click)="selectCategory(cat)"
+            class="menu-tab"
+            [class.active]="activeMenuTab() === tab"
+            (click)="selectMenuTab(tab)"
           >
-            {{ cat }}
+            {{ tab }}
           </button>
         }
       </div>
     </div>
-  </div>
 
-  @if (addedProductName()) {
-    <div class="toast-msg">{{ addedProductName() }}</div>
-  }
+    <div class="menu-stage-wrap">
+      <button type="button" class="menu-arrow arrow-left" (click)="prevMenu()" aria-label="Previous treat">
+        ←
+      </button>
 
-  <div class="products-grid">
-    @for (product of filteredProducts(); track product.id) {
-      <article class="product-card">
-        <div class="product-img-box">
-          @if (product.badge) {
-            <span class="product-badge">{{ product.badge }}</span>
-          }
-          <img [src]="product.image" [alt]="product.name" class="product-img" />
+      <div class="menu-banner">
+        <!-- Featured Item -->
+        <div class="menu-featured">
+          <div class="featured-copy">
+            <h3>{{ featuredMenuItem().name }}</h3>
+            <p>{{ featuredMenuItem().description }}</p>
+            <strong class="featured-price">{{ featuredMenuItem().price }}</strong>
+            <button type="button" class="featured-btn" (click)="addToCart(featuredMenuItem())">
+              Add to Cart →
+            </button>
+          </div>
+
+          <div class="featured-img-wrap">
+            <span class="menu-sparkle" aria-hidden="true">✦</span>
+            <img [src]="featuredMenuItem().image" [alt]="featuredMenuItem().name" />
+          </div>
         </div>
 
-        <div class="product-body">
-          <div class="product-meta">
-            <span class="product-cat">{{ product.category }}</span>
-            <span class="product-rating">★ {{ product.rating }}</span>
-          </div>
-          <h3>{{ product.name }}</h3>
-          <p class="product-desc">{{ product.description }}</p>
+        <!-- 3 Side Arch Cards -->
+        <div class="menu-cards">
+          @for (item of sideMenuItems(); track item.id) {
+            <button type="button" class="menu-mini-card" (click)="focusMenuItem(item)">
+              <div class="mini-img-box">
+                <img [src]="item.image" [alt]="item.name" />
+              </div>
+              <strong>{{ item.name }}</strong>
+              <span class="mini-sub">{{ item.subtitle }}</span>
+              <span class="mini-price">{{ item.price }}</span>
+            </button>
+          }
+        </div>
+      </div>
 
-          <div class="product-footer">
-            <div class="price-box">
-              <span class="price">₹{{ product.price }}</span>
-              <span class="old-price">₹{{ product.originalPrice }}</span>
-            </div>
-            <button type="button" class="add-btn" (click)="addToCart(product)">Add to Cart</button>
+      <button type="button" class="menu-arrow arrow-right" (click)="nextMenu()" aria-label="Next treat">
+        →
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. All Products Section (Above Why Bake Break) -->
+  <section id="all-products" class="catalog-section anim-fade delay-3">
+    <div class="menu-head">
+      <div>
+        <h2>Fresh from Our Oven</h2>
+        <p>Explore our handcrafted cakes, pastries, and treats.</p>
+      </div>
+
+      <div class="menu-tabs">
+        @for (cat of productFilterTabs; track cat) {
+        <button type="button"
+                class="menu-tab"
+                [class.active]="selectedProductCat() === cat"
+                (click)="selectedProductCat.set(cat)">
+          {{ cat }}
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="catalog-grid">
+      @for (item of filteredCatalog(); track item.id) {
+      <article class="catalog-card">
+        <div class="catalog-img-box">
+          <span class="catalog-tag">{{ item.category }}</span>
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+        <div class="catalog-body">
+          <h3>{{ item.name }}</h3>
+          <p class="catalog-desc">{{ item.description }}</p>
+          <div class="catalog-foot">
+            <strong class="catalog-price">{{ item.price }}</strong>
+            <button type="button" class="catalog-btn" (click)="addToCart(item)">
+              Add to Cart
+            </button>
           </div>
         </div>
       </article>
-    } @empty {
-      <p class="empty-state">No products matched your search. Try another keyword or category.</p>
-    }
-  </div>
-</section>
-
-<!-- 4. Special Deal Banner -->
-<section id="deals" class="deal-banner">
-  <div>
-    <span class="deal-tag">Weekend Special</span>
-    <h2>Flat 20% Off on Daily Accessories</h2>
-    <p>Upgrade your everyday carry with sunglasses, bottles, and more.</p>
-  </div>
-  <a href="#products" class="btn-primary" (click)="selectCategory('Accessories')">
-    Explore Accessories
-  </a>
-</section>
-
-<!-- 5. Trust / Why Shop With Us -->
-<section class="section">
-  <div class="features-grid">
-    <div class="feature-card">
-      <h3>🚚 Free Delivery</h3>
-      <p>Fast and free shipping on all orders above ₹999.</p>
+      }
     </div>
-    <div class="feature-card">
-      <h3>🔄 Easy Returns</h3>
-      <p>Hassle-free 7-day return policy on every order.</p>
-    </div>
-    <div class="feature-card">
-      <h3>🔒 Secure Payments</h3>
-      <p>100% safe checkout with UPI, cards, and net banking.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- 6. Newsletter -->
-<section class="newsletter">
-  <h2>Get New Arrivals &amp; Offers</h2>
-  <p>Join our mailing list for simple updates—no spam.</p>
-  <div class="newsletter-form">
-    <input
-      type="email"
-      placeholder="Enter your email"
-      [ngModel]="newsletterEmail()"
-      (ngModelChange)="newsletterEmail.set($event)"
-    />
-    <button type="button" class="btn-primary" (click)="subscribeNewsletter()">Subscribe</button>
-  </div>
-  @if (newsletterMessage()) {
-    <p class="newsletter-msg">{{ newsletterMessage() }}</p>
-  }
-</section>
+  <!-- 5. Why Bake Break (4 Promise Cards) -->
+  <section class="promise-section anim-fade delay-3">
+    <div class="reviews-head">
+      <h2>Why Bake Break</h2>
+      <p>Crafted with care from our oven to your table.</p>
+    </div>
+    <div class="promise-grid">
+      <div class="promise-card">
+        <span class="promise-icon">🥐</span>
+        <h3>Baked Fresh Daily</h3>
+        <p>Warm pastries &amp; breads straight from our oven every morning.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🍫</span>
+        <h3>Finest Ingredients</h3>
+        <p>Real Belgian chocolate, farm butter, and zero preservatives.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🎂</span>
+        <h3>Custom Cakes</h3>
+        <p>Made-to-order celebration cakes crafted for your special day.</p>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🚚</span>
+        <h3>Same-Day Delivery</h3>
+        <p>Carefully packed and delivered fresh to your doorstep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Customer Love / Reviews -->
+  <section class="reviews-section anim-fade delay-4">
+    <div class="reviews-head">
+      <h2>Sweet Words from Our Guests</h2>
+      <p>Loved by dessert lovers across town.</p>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Chocolate Truffle Cake was so rich and moist—everyone at our party loved it!"</p>
+        <strong>— Ananya S.</strong>
+      </article>
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Flakiest butter croissants in town, and the strawberry macarons melt in your mouth."</p>
+        <strong>— Rohan V.</strong>
+      </article>
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered a box of vanilla cupcakes for an office break—delivered warm and right on time."</p>
+        <strong>— Priya N.</strong>
+      </article>
+    </div>
+  </section>
+</div>

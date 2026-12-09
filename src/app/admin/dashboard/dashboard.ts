@@ -1,26 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { supabase } from '../../supabase'; // path apne folder level ke hisaab se check kar lein (jaise ../supabase ya ../../supabase)
+import { supabase } from '../../supabase'; // path apne folder level ke hisaab se check kar lein
 
 interface StatCard {
   label: string;
   value: string;
   note: string;
-}
-
-interface RecentOrder {
-  id: string;
-  customer: string;
-  product: string;
-  amount: string;
-  status: 'Delivered' | 'Pending' | 'Shipped';
-}
-
-interface QuickProduct {
-  name: string;
-  category: string;
-  price: string;
-  stock: string;
 }
 
 interface ContactMessage {
@@ -39,58 +24,70 @@ interface ContactMessage {
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
+  private readonly productsTable = 'productTbl';
+  private readonly categoriesTable = 'categorytbl';
+  private readonly messagesTable = 'contact_messages';
+
   protected readonly actionMsg = signal('');
   protected readonly contactMessages = signal<ContactMessage[]>([]);
   protected readonly isLoadingMessages = signal(false);
   protected readonly messagesError = signal('');
 
-  protected readonly stats: StatCard[] = [
-    { label: 'Total Sales', value: '₹48,250', note: '+12% this month' },
-    { label: 'Total Orders', value: '124', note: '18 pending' },
-    { label: 'Products', value: '36', note: '6 categories' },
-    { label: 'Customers', value: '89', note: '9 new this week' },
-  ];
-
-  protected readonly recentOrders: RecentOrder[] = [
-    {
-      id: '#ORD-1041',
-      customer: 'Ananya Sharma',
-      product: 'Wireless Headphones',
-      amount: '₹2,499',
-      status: 'Delivered',
-    },
-    {
-      id: '#ORD-1042',
-      customer: 'Rohan Verma',
-      product: 'Minimalist Smart Watch',
-      amount: '₹3,999',
-      status: 'Shipped',
-    },
-    {
-      id: '#ORD-1043',
-      customer: 'Priya Nair',
-      product: 'Everyday Laptop Backpack',
-      amount: '₹1,499',
-      status: 'Pending',
-    },
-    {
-      id: '#ORD-1044',
-      customer: 'Kabir Mehta',
-      product: 'Classic Running Sneakers',
-      amount: '₹1,899',
-      status: 'Delivered',
-    },
-  ];
-
-  protected readonly topProducts: QuickProduct[] = [
-    { name: 'Wireless Headphones', category: 'Electronics', price: '₹2,499', stock: 'In Stock' },
-    { name: 'Minimalist Smart Watch', category: 'Electronics', price: '₹3,999', stock: 'In Stock' },
-    { name: 'Everyday Laptop Backpack', category: 'Fashion', price: '₹1,499', stock: 'Low Stock' },
-    { name: 'Polarized Sunglasses', category: 'Accessories', price: '₹799', stock: 'In Stock' },
-  ];
+  protected readonly stats = signal<StatCard[]>([
+    { label: 'Total Products', value: '0', note: 'All listed products' },
+    { label: 'Categories', value: '0', note: 'Active categories' },
+    { label: 'Active Products', value: '0', note: 'Published on site' },
+    { label: 'Contact Enquiries', value: '0', note: 'Messages received' },
+  ]);
 
   async ngOnInit(): Promise<void> {
-    await this.loadContactMessages();
+    await Promise.all([this.loadDashboardStats(), this.loadContactMessages()]);
+  }
+
+  protected async loadDashboardStats(): Promise<void> {
+    const [productsRes, categoriesRes, messagesRes] = await Promise.all([
+      supabase.from(this.productsTable).select('id, publish_status'),
+      supabase.from(this.categoriesTable).select('id, category'),
+      supabase.from(this.messagesTable).select('id'),
+    ]);
+
+    const products = productsRes.data ?? [];
+    const categories = categoriesRes.data ?? [];
+    const messages = messagesRes.data ?? [];
+
+    const totalProducts = products.length;
+    const activeProducts = products.filter(
+      (p) => (p.publish_status || 'Active').toLowerCase() === 'active'
+    ).length;
+
+    const uniqueCategories = new Set(
+      categories.map((c) => (c.category || '').trim()).filter(Boolean)
+    ).size;
+
+    const totalMessages = messages.length;
+
+    this.stats.set([
+      {
+        label: 'Total Products',
+        value: String(totalProducts),
+        note: 'All listed products',
+      },
+      {
+        label: 'Categories',
+        value: String(uniqueCategories),
+        note: `${categories.length} total entries`,
+      },
+      {
+        label: 'Active Products',
+        value: String(activeProducts),
+        note: 'Published on site',
+      },
+      {
+        label: 'Contact Enquiries',
+        value: String(totalMessages),
+        note: 'Messages received',
+      },
+    ]);
   }
 
   protected async loadContactMessages(): Promise<void> {
@@ -98,7 +95,7 @@ export class Dashboard implements OnInit {
     this.messagesError.set('');
 
     const { data, error } = await supabase
-      .from('contact_messages')
+      .from(this.messagesTable)
       .select('id, created_at, name, email, subject, message')
       .order('id', { ascending: false });
 
@@ -110,10 +107,11 @@ export class Dashboard implements OnInit {
       return;
     }
 
-    this.contactMessages.set(data ?? []);
+    const rows = data ?? [];
+    this.contactMessages.set(rows);
   }
 
   protected onQuickAction(label: string): void {
-    this.actionMsg.set(`UI Preview: "${label}" clicked.`);
+    this.actionMsg.set(`Action: "${label}"`);
   }
 }

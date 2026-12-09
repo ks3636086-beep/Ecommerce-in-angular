@@ -6,9 +6,8 @@ import { Admin } from './admin/admin';
 import { Dashboard } from './admin/dashboard/dashboard';
 import { Categories } from './admin/categories/categories';
 import { Products } from './admin/products/products';
-import { AddProduct } from './admin/add-product/add-product';
 import { AdminLogin } from './admin/Adminlogin/Login';
- 
+
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -23,8 +22,6 @@ export const routes: Routes = [
       { path: 'dashboard', component: Dashboard },
       { path: 'categories', component: Categories },
       { path: 'products', component: Products },
-      { path: 'add-product', component: AddProduct },
-      { path: 'edit-product/:id', component: AddProduct },
     ],
   },
   { path: '**', redirectTo: '' }

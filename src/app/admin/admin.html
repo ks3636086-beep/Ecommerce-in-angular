@@ -3,8 +3,11 @@
   <aside class="admin-sidebar" [class.open]="sidebarOpen()">
     <div class="sidebar-top">
       <a routerLink="/admin/dashboard" class="sidebar-brand" (click)="closeSidebar()">
-        <span class="brand-badge">A</span>
-        <span>MyStore Admin</span>
+        <img
+          src="/images/bake-break-logo.png"
+          alt="Bake Break Admin"
+          class="sidebar-logo"
+        />
       </a>
       <button
         type="button"
@@ -88,9 +91,11 @@
 
     <!-- Admin Footer -->
     <footer class="admin-footer">
-      <p>© {{ year }} MyStore Admin Panel</p>
+      <p>© {{ year }} Bake Break Admin Panel</p>
       <div class="footer-links">
         <a routerLink="/admin/dashboard">Dashboard</a>
+        <a routerLink="/admin/categories">Categories</a>
+        <a routerLink="/admin/products">Products</a>
         <a routerLink="/admin/login">Login</a>
         <a routerLink="/">Storefront</a>
       </div>

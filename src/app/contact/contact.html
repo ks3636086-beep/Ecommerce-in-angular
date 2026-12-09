@@ -52,10 +52,10 @@
         <select id="contact-subject"
                 [value]="subject()"
                 (change)="subject.set($any($event.target).value)">
+          <option value="Custom Cake Order">Custom Cake Order</option>
+          <option value="Party / Bulk Box">Party / Bulk Box</option>
           <option value="Order Support">Order Support</option>
-          <option value="Product Inquiry">Product Inquiry</option>
-          <option value="Returns & Refunds">Returns &amp; Refunds</option>
-          <option value="Wholesale / Bulk">Wholesale / Bulk</option>
+          <option value="General Inquiry">General Inquiry</option>
         </select>
       </div>
 

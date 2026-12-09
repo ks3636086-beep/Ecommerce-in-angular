@@ -5,32 +5,32 @@ import { RouterLink } from '@angular/router';
   selector: 'app-about',
   imports: [RouterLink],
   templateUrl: './about.html',
-  styleUrl: './about.css'
+  styleUrl: './about.css',
 })
 export class About {
   protected readonly highlights = [
     {
-      title: '100% Genuine Products',
-      desc: 'Direct sourcing from trusted brands and verified suppliers.'
+      title: '100% Freshly Baked',
+      desc: 'Every cake, croissant, and tart is baked fresh each morning in small batches.',
     },
     {
-      title: 'Fast & Safe Delivery',
-      desc: 'Quick dispatch with secure packaging right to your doorstep.'
+      title: 'Pure & Real Ingredients',
+      desc: 'Belgian dark chocolate, farm butter, and zero artificial preservatives.',
     },
     {
-      title: 'Easy 7-Day Returns',
-      desc: 'Hassle-free replacement and refund support on every order.'
+      title: 'Custom Celebration Cakes',
+      desc: 'Handcrafted birthday, wedding, and party cakes tailored to your taste.',
     },
     {
-      title: '24/7 Customer Support',
-      desc: 'Dedicated team ready to help before and after your purchase.'
-    }
+      title: 'Warm Doorstep Delivery',
+      desc: 'Carefully packed bakery boxes delivered fresh right to your home.',
+    },
   ];
 
   protected readonly stats = [
-    { value: '10K+', label: 'Happy Customers' },
-    { value: '500+', label: 'Quality Products' },
-    { value: '4.8/5', label: 'Average Rating' },
-    { value: '99%', label: 'On-Time Delivery' }
+    { value: '15K+', label: 'Sweet Orders Delivered' },
+    { value: '40+', label: 'Daily Fresh Treats' },
+    { value: '4.9/5', label: 'Guest Rating' },
+    { value: '100%', label: 'Handcrafted Love' },
   ];
 }
