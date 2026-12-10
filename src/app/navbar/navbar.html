@@ -35,8 +35,12 @@
       </div>
 
       <a routerLink="/" fragment="specials" (click)="closeMenus()">Our Specials</a>
+      <a routerLink="/products" routerLinkActive="active" (click)="closeMenus()">Products</a>
       <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">Our Story</a>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">Contact</a>
+      <a routerLink="/login" routerLinkActive="active" class="mobile-only-link" (click)="closeMenus()">
+        {{ currentUser() ? 'My Orders (' + currentUser() + ')' : 'Customer Login' }}
+      </a>
     </nav>
 
     <!-- Right Actions -->
@@ -64,7 +68,12 @@
         <span class="cart-badge">{{ cartCount() }}</span>
       </a>
 
-      <a routerLink="/" fragment="menu" class="order-btn">Order Online →</a>
+      <a routerLink="/login" class="order-btn">
+        {{ currentUser() ? 'Hi, ' + currentUser() : 'Login →' }}
+      </a>
+      @if (currentUser()) {
+        <button type="button" class="logout-pill" (click)="logout()">Logout</button>
+      }
 
       <button
         type="button"

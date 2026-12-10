@@ -1,0 +1,188 @@
+<section class="products-page anim-fade">
+  <div class="products-hero">
+    <span class="tag">BAKE BREAK • FULL MENU</span>
+    <h1>Fresh from Our Oven</h1>
+    <p>Category choose karein, price filter lagayein, aur apna treat order karein.</p>
+  </div>
+
+  <!-- Top Categories Cards -->
+  <div class="top-cats">
+    <button
+      type="button"
+      class="top-cat-card"
+      [class.active]="selectedCategory() === 'All'"
+      (click)="selectedCategory.set('All')"
+    >
+      <img src="/images/bakery-cake.jpg" alt="All Categories" />
+      <div>
+        <strong>All Treats</strong>
+        <span>{{ products().length }} items</span>
+      </div>
+    </button>
+
+    @for (cat of categoryCards(); track cat.name) {
+      <button
+        type="button"
+        class="top-cat-card"
+        [class.active]="selectedCategory() === cat.name"
+        (click)="selectedCategory.set(cat.name)"
+      >
+        <img [src]="cat.photo" [alt]="cat.name" />
+        <div>
+          <strong>{{ cat.name }}</strong>
+          <span>{{ cat.sub }}</span>
+        </div>
+      </button>
+    }
+  </div>
+
+  <!-- Search + Price Filter + Sort Bar -->
+  <div class="toolbar">
+    <input
+      type="search"
+      class="search-input"
+      placeholder="Search cakes, pastries..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+    />
+
+    <div class="filter-group">
+      <select
+        class="filter-select"
+        [ngModel]="priceRange()"
+        (ngModelChange)="priceRange.set($event)"
+        aria-label="Filter by price"
+      >
+        <option value="all">All Prices</option>
+        <option value="under300">Under ₹300</option>
+        <option value="300to700">₹300 – ₹700</option>
+        <option value="above700">Above ₹700</option>
+      </select>
+
+      <select
+        class="filter-select"
+        [ngModel]="sortBy()"
+        (ngModelChange)="sortBy.set($event)"
+        aria-label="Sort by price"
+      >
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="status-text">Products load ho rahe hain...</p>
+  } @else {
+    <div class="catalog-grid">
+      @for (item of filteredProducts(); track item.id) {
+        <article class="catalog-card">
+          <div class="catalog-img-box">
+            <span class="catalog-tag">{{ item.product_category }}</span>
+            <img
+              [src]="item.product_photo || '/images/bakery-cake.jpg'"
+              [alt]="item.productname"
+            />
+          </div>
+          <div class="catalog-body">
+            <h3>{{ item.productname }}</h3>
+            @if (item.productsub_category) {
+              <span class="sub-cat">{{ item.productsub_category }}</span>
+            }
+            <p class="catalog-desc">{{ item.product_description }}</p>
+            <div class="catalog-foot">
+              <div>
+                <strong class="catalog-price">
+                  ₹{{ item.product_sell_price || item.product_price }}
+                </strong>
+                @if (item.product_sell_price && item.product_price !== item.product_sell_price) {
+                  <span class="mrp">₹{{ item.product_price }}</span>
+                }
+              </div>
+              <button type="button" class="catalog-btn" (click)="openOrderModal(item)">
+                Order →
+              </button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="status-text">Is filter me koi product nahi mila.</p>
+      }
+    </div>
+  }
+</section>
+
+<!-- Quick Order + Name Login Modal -->
+@if (modalProduct(); as prod) {
+  <div class="modal-backdrop" (click)="closeOrderModal()">
+    <div class="order-modal" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Confirm Your Order</h3>
+        <button type="button" class="close-x" (click)="closeOrderModal()">✕</button>
+      </div>
+
+      <p class="modal-prod">
+        <strong>{{ prod.productname }}</strong> • ₹{{ prod.product_sell_price || prod.product_price }}
+      </p>
+
+      <form (submit)="submitOrder($event)">
+        <div class="field">
+          <label for="order-user-name">Your Name (Quick Login)</label>
+          <input
+            id="order-user-name"
+            type="text"
+            placeholder="Apna naam likhein..."
+            [ngModel]="customerName()"
+            (ngModelChange)="customerName.set($event)"
+            name="customerName"
+          />
+        </div>
+
+        <div class="field">
+          <label for="order-qty">Quantity</label>
+          <input
+            id="order-qty"
+            type="number"
+            min="1"
+            [ngModel]="orderQty()"
+            (ngModelChange)="orderQty.set($event)"
+            name="orderQty"
+          />
+        </div>
+
+        @if (modalError()) {
+          <p class="err-msg">{{ modalError() }}</p>
+        }
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" (click)="closeOrderModal()">Cancel</button>
+          <button type="submit" class="btn-confirm">Place Order →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- Order Success Alert Modal -->
+@if (placedOrder(); as ord) {
+  <div class="modal-backdrop" (click)="closeSuccessModal()">
+    <div class="order-modal success-modal" (click)="$event.stopPropagation()">
+      <div class="success-icon">🎉</div>
+      <h3>Order Placed!</h3>
+      <p class="success-sub">
+        Thank you, <strong>{{ ord.customer_name }}</strong>! Aapka order admin ko bhej diya gaya hai.
+      </p>
+      <div class="success-summary">
+        <div><span>Product</span><strong>{{ ord.product_name }}</strong></div>
+        <div><span>Quantity</span><strong>{{ ord.qty }}</strong></div>
+        <div><span>Total</span><strong>{{ ord.total_amount }}</strong></div>
+        <div><span>Status</span><strong>{{ ord.order_status }}</strong></div>
+      </div>
+      <div class="modal-actions center-actions">
+        <button type="button" class="btn-cancel" (click)="closeSuccessModal()">OK</button>
+        <a routerLink="/login" class="btn-confirm" (click)="closeSuccessModal()">View My Orders →</a>
+      </div>
+    </div>
+  </div>
+}

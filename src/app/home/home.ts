@@ -1,5 +1,8 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../cart.service';
+import { OrderRow, OrderService } from '../order.service';
 import { supabase } from '../supabase'; // folder level ke hisaab se path check karein (jaise ../supabase ya ../../supabase)
 
 export interface BakerySpecial {
@@ -31,13 +34,20 @@ export interface CatalogProduct {
 
 @Component({
   selector: 'app-home',
+  imports: [FormsModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
   private readonly cart = inject(CartService);
+  private readonly orderService = inject(OrderService);
 
   protected readonly addedMsg = signal('');
+  protected readonly modalProduct = signal<CatalogProduct | null>(null);
+  protected readonly customerName = signal(this.orderService.currentUser());
+  protected readonly orderQty = signal(1);
+  protected readonly modalError = signal('');
+  protected readonly placedOrder = signal<OrderRow | null>(null);
   protected readonly menuTabs = ['Cakes', 'Pastries', 'Cookies', 'Breads', 'Coffee', 'Beverages'] as const;
   protected readonly activeMenuTab = signal<string>('Cakes');
   protected readonly activeSlideIndex = signal<number>(0);
@@ -58,7 +68,7 @@ export class Home implements OnInit {
       subtitle: 'Classic Layer',
       description: 'A timeless classic with cream cheese frosting.',
       price: '$7.00',
-      image: '/images/menu-redvelvet.jpg',
+      image: '/images/menu-redvelvet.png',
     },
     {
       id: 102,
@@ -67,7 +77,7 @@ export class Home implements OnInit {
       subtitle: 'Fudge Cake',
       description: 'Rich dark chocolate sponge with silky ganache.',
       price: '$7.00',
-      image: '/images/menu-fudge.jpg',
+      image: '/images/menu-fudge.png',
     },
     {
       id: 103,
@@ -76,7 +86,7 @@ export class Home implements OnInit {
       subtitle: 'Spiced Walnut',
       description: 'Moist spiced carrot cake topped with cream cheese.',
       price: '$6.50',
-      image: '/images/menu-carrot.jpg',
+      image: '/images/menu-carrot.png',
     },
     {
       id: 104,
@@ -85,7 +95,7 @@ export class Home implements OnInit {
       subtitle: 'Cake',
       description: 'Golden caramel sponge with crunchy praline.',
       price: '$6.50',
-      image: '/images/menu-butterscotch.jpg',
+      image: '/images/menu-butterscotch.png',
     },
     {
       id: 201,
@@ -94,7 +104,7 @@ export class Home implements OnInit {
       subtitle: 'Butter Flaky',
       description: 'Golden laminated pastry baked crisp every morning.',
       price: '$4.00',
-      image: '/images/bakery-croissant.jpg',
+      image: '/images/hero-croissant.png',
     },
     {
       id: 202,
@@ -103,7 +113,7 @@ export class Home implements OnInit {
       subtitle: 'Fresh Berry',
       description: 'Crisp tart shell with vanilla custard and berries.',
       price: '$6.00',
-      image: '/images/bakery-tart.jpg',
+      image: '/images/menu-tart.png',
     },
     {
       id: 203,
@@ -112,7 +122,7 @@ export class Home implements OnInit {
       subtitle: 'Swirl Frosting',
       description: 'Light sponge topped with whipped buttercream.',
       price: '$4.50',
-      image: '/images/bakery-cupcake.jpg',
+      image: '/images/hero-cupcake.png',
     },
     {
       id: 204,
@@ -121,43 +131,43 @@ export class Home implements OnInit {
       subtitle: 'French Classic',
       description: 'Delicate almond meringue filled with berry cream.',
       price: '$3.50',
-      image: '/images/bakery-macaron.jpg',
+      image: '/images/menu-macaron.png',
     },
     {
       id: 301,
       category: 'Cookies',
-      name: 'Strawberry Macaron',
-      subtitle: 'Box of 4',
-      description: 'Crisp almond shells with velvety berry ganache.',
+      name: 'Choco Chip Stack',
+      subtitle: 'Warm Baked',
+      description: 'Crisp almond shells and golden chocolate chip cookies.',
       price: '$5.50',
-      image: '/images/bakery-macaron.jpg',
+      image: '/images/menu-cookies.png',
     },
     {
       id: 302,
       category: 'Cookies',
-      name: 'Choco Chip',
-      subtitle: 'Butter Cookie',
-      description: 'Soft-baked golden cookies loaded with dark chocolate.',
+      name: 'Strawberry Macaron',
+      subtitle: 'Box of 4',
+      description: 'Crisp almond shells with velvety berry ganache.',
       price: '$3.50',
-      image: '/images/menu-fudge.jpg',
+      image: '/images/menu-macaron.png',
     },
     {
       id: 303,
       category: 'Cookies',
       name: 'Caramel Crunch',
-      subtitle: 'Biscuit',
-      description: 'Toasted butterscotch cookies with sea salt.',
+      subtitle: 'Butterscotch',
+      description: 'Toasted butterscotch treat with sea salt.',
       price: '$4.00',
-      image: '/images/menu-butterscotch.jpg',
+      image: '/images/menu-butterscotch.png',
     },
     {
       id: 304,
       category: 'Cookies',
       name: 'Spiced Walnut',
-      subtitle: 'Cookie',
-      description: 'Warm cinnamon-spiced cookies with roasted walnuts.',
+      subtitle: 'Classic Bake',
+      description: 'Warm cinnamon-spiced treat with roasted walnuts.',
       price: '$4.25',
-      image: '/images/menu-carrot.jpg',
+      image: '/images/menu-carrot.png',
     },
     {
       id: 401,
@@ -166,7 +176,7 @@ export class Home implements OnInit {
       subtitle: 'French Butter',
       description: 'Flaky, golden-baked layers made with pure butter.',
       price: '$4.00',
-      image: '/images/bakery-croissant.jpg',
+      image: '/images/hero-croissant.png',
     },
     {
       id: 402,
@@ -175,7 +185,7 @@ export class Home implements OnInit {
       subtitle: 'Artisan Bake',
       description: 'Pillow-soft golden brioche baked fresh each morning.',
       price: '$5.50',
-      image: '/images/hero-croissant.png',
+      image: '/images/menu-butterscotch.png',
     },
     {
       id: 403,
@@ -184,7 +194,7 @@ export class Home implements OnInit {
       subtitle: 'Sweet Crust',
       description: 'Crisp baked pastry crust with fresh blueberries.',
       price: '$5.00',
-      image: '/images/bakery-tart.jpg',
+      image: '/images/menu-tart.png',
     },
     {
       id: 404,
@@ -193,7 +203,7 @@ export class Home implements OnInit {
       subtitle: 'Babka',
       description: 'Braided sweet bread layered with dark chocolate.',
       price: '$6.25',
-      image: '/images/bakery-cake.jpg',
+      image: '/images/hero-cake.png',
     },
     {
       id: 501,
@@ -202,7 +212,7 @@ export class Home implements OnInit {
       subtitle: 'Hot Brew',
       description: 'Double-shot espresso topped with silky microfoam.',
       price: '$4.50',
-      image: '/images/footer-coffee.jpg',
+      image: '/images/menu-coffee.png',
     },
     {
       id: 502,
@@ -211,7 +221,7 @@ export class Home implements OnInit {
       subtitle: 'Coffee & Cake',
       description: 'Rich espresso paired with chocolate truffle.',
       price: '$6.50',
-      image: '/images/bakery-cake.jpg',
+      image: '/images/hero-cake.png',
     },
     {
       id: 503,
@@ -220,7 +230,7 @@ export class Home implements OnInit {
       subtitle: 'Creamy Foam',
       description: 'Smooth roast infused with Madagascar vanilla.',
       price: '$4.75',
-      image: '/images/bakery-cupcake.jpg',
+      image: '/images/hero-cupcake.png',
     },
     {
       id: 504,
@@ -229,34 +239,34 @@ export class Home implements OnInit {
       subtitle: 'Morning Set',
       description: 'Fresh butter croissant served with hot coffee.',
       price: '$7.50',
-      image: '/images/bakery-croissant.jpg',
+      image: '/images/hero-croissant.png',
     },
     {
       id: 601,
       category: 'Beverages',
-      name: 'Caramel Latte',
-      subtitle: 'Signature Sip',
-      description: 'Velvety steamed milk with house caramel drizzle.',
-      price: '$4.75',
-      image: '/images/footer-coffee.jpg',
+      name: 'Strawberry Shake',
+      subtitle: 'Chilled',
+      description: 'Creamy iced strawberry shake with whipped cream.',
+      price: '$5.25',
+      image: '/images/menu-beverage.png',
     },
     {
       id: 602,
+      category: 'Beverages',
+      name: 'Caramel Latte',
+      subtitle: 'Hot Sip',
+      description: 'Velvety steamed milk with house caramel drizzle.',
+      price: '$4.75',
+      image: '/images/menu-coffee.png',
+    },
+    {
+      id: 603,
       category: 'Beverages',
       name: 'Berry Cooler',
       subtitle: 'Sparkling',
       description: 'Refreshing blueberry infusion over crushed ice.',
       price: '$4.25',
-      image: '/images/bakery-tart.jpg',
-    },
-    {
-      id: 603,
-      category: 'Beverages',
-      name: 'Rose Shake',
-      subtitle: 'Chilled',
-      description: 'Creamy strawberry milkshake with macaron crumble.',
-      price: '$5.25',
-      image: '/images/bakery-macaron.jpg',
+      image: '/images/menu-tart.png',
     },
     {
       id: 604,
@@ -265,7 +275,7 @@ export class Home implements OnInit {
       subtitle: 'Belgian Dark',
       description: 'Rich melted dark chocolate with whipped cream.',
       price: '$4.95',
-      image: '/images/menu-fudge.jpg',
+      image: '/images/menu-fudge.png',
     },
   ];
 
@@ -397,6 +407,50 @@ export class Home implements OnInit {
       const last = list[list.length - 1];
       return [last, ...list.slice(0, -1)];
     });
+  }
+
+  protected openOrderModal(item: CatalogProduct): void {
+    this.modalProduct.set(item);
+    this.customerName.set(this.orderService.currentUser());
+    this.orderQty.set(1);
+    this.modalError.set('');
+  }
+
+  protected closeOrderModal(): void {
+    this.modalProduct.set(null);
+  }
+
+  protected async submitOrder(event: Event): Promise<void> {
+    event.preventDefault();
+    const item = this.modalProduct();
+    const name = this.customerName().trim();
+    if (!item) return;
+    if (!name) {
+      this.modalError.set('Please enter your name to place the order.');
+      return;
+    }
+
+    try {
+      const customer = await this.orderService.loginOrCreateCustomer(name);
+      const created = await this.orderService.placeOrder({
+        customer,
+        product_id: item.id,
+        product_name: item.name,
+        qty: Number(this.orderQty()) || 1,
+        unit_price: item.price || '₹0',
+      });
+
+      this.closeOrderModal();
+      this.placedOrder.set(created);
+    } catch (err: unknown) {
+      this.modalError.set(
+        err instanceof Error ? err.message : 'Could not place order.'
+      );
+    }
+  }
+
+  protected closeSuccessModal(): void {
+    this.placedOrder.set(null);
   }
 
   protected addToCart(item: { name: string }): void {

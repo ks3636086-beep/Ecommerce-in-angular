@@ -1,5 +1,6 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OrderService } from '../../order.service';
 import { supabase } from '../../supabase'; // path apne folder level ke hisaab se check kar lein
 
 interface StatCard {
@@ -24,11 +25,14 @@ interface ContactMessage {
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
+  private readonly orderService = inject(OrderService);
   private readonly productsTable = 'productTbl';
   private readonly categoriesTable = 'categorytbl';
   private readonly messagesTable = 'contact_messages';
 
   protected readonly actionMsg = signal('');
+  protected readonly ordersError = signal('');
+  protected readonly incomingOrders = this.orderService.orders;
   protected readonly contactMessages = signal<ContactMessage[]>([]);
   protected readonly isLoadingMessages = signal(false);
   protected readonly messagesError = signal('');
@@ -41,7 +45,23 @@ export class Dashboard implements OnInit {
   ]);
 
   async ngOnInit(): Promise<void> {
-    await Promise.all([this.loadDashboardStats(), this.loadContactMessages()]);
+    const [, , ordErr] = await Promise.all([
+      this.loadDashboardStats(),
+      this.loadContactMessages(),
+      this.orderService.loadAllOrders(),
+    ]);
+    if (ordErr) {
+      this.ordersError.set(ordErr);
+    }
+  }
+
+  protected async updateOrderStatus(orderId: number, status: string): Promise<void> {
+    const err = await this.orderService.updateOrderStatus(orderId, status);
+    if (err) {
+      this.ordersError.set(err);
+      return;
+    }
+    this.actionMsg.set(`Order #${orderId} marked as ${status}.`);
   }
 
   protected async loadDashboardStats(): Promise<void> {

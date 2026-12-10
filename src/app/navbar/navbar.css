@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #fde8d1;
+  background: linear-gradient(90deg, #f9f0df 0%, #f8e7cd 50%, #eecea8 100%);
 }
 
 .nav-container {
@@ -161,6 +161,22 @@
   transform: translateY(-1px);
 }
 
+.logout-pill {
+  background: #fcf4ec;
+  color: #8b3a1c;
+  border: 1px solid #e2cbb7;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-pill:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
 .menu-toggle {
   display: none;
   background: #f4e5d8;
@@ -172,14 +188,32 @@
   cursor: pointer;
 }
 
+.mobile-only-link {
+  display: none;
+}
+
 @media (max-width: 920px) {
   .nav-container {
-    padding: 0.85rem 1.25rem;
+    padding: 0.65rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    height: 46px;
   }
 
   .order-btn,
   .nav-search-input {
     display: none;
+  }
+
+  .logout-pill {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .mobile-only-link {
+    display: block;
   }
 
   .menu-toggle {

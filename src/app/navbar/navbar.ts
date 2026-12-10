@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../cart.service';
+import { OrderService } from '../order.service';
 
 @Component({
   selector: 'app-navbar',
@@ -10,6 +11,9 @@ import { CartService } from '../cart.service';
 })
 export class Navbar {
   private readonly cart = inject(CartService);
+  private readonly orderService = inject(OrderService);
+
+  protected readonly currentUser = this.orderService.currentUser;
 
   protected readonly searchOpen = signal(false);
   protected readonly searchQuery = signal('');
@@ -45,5 +49,10 @@ export class Navbar {
 
   protected toggleMobileMenu(): void {
     this.isMobileMenuOpen.update((v) => !v);
+  }
+
+  protected logout(): void {
+    this.orderService.logout();
+    this.closeMenus();
   }
 }

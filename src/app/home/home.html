@@ -18,34 +18,6 @@
 
       <a href="#specials" class="hero-cta">Explore Our Menu →</a>
     </div>
-
-    <div class="hero-right">
-      <div class="hero-stage">
-        <div class="stage-arch" aria-hidden="true"></div>
-        <div class="stage-arch-sm" aria-hidden="true"></div>
-        <div class="stage-ring" aria-hidden="true"></div>
-        <div class="stage-floor" aria-hidden="true"></div>
-
-        <div class="podium podium-cupcake">
-          <img src="/images/hero-cupcake.png" alt="Swirled vanilla cupcake" class="food-img food-cupcake" />
-          <div class="pedestal"></div>
-        </div>
-
-        <div class="podium podium-croissant">
-          <img src="/images/hero-croissant.png" alt="Golden butter croissant" class="food-img food-croissant" />
-          <div class="pedestal"></div>
-        </div>
-
-        <div class="podium podium-cake">
-          <img src="/images/hero-cake.png" alt="Layered chocolate truffle cake" class="food-img food-cake" />
-          <div class="pedestal"></div>
-        </div>
-
-        <span class="truffle-dot td-1" aria-hidden="true"></span>
-        <span class="truffle-dot td-2" aria-hidden="true"></span>
-        <span class="truffle-dot td-3" aria-hidden="true"></span>
-      </div>
-    </div>
   </section>
 
   <!-- 2. Our Specials / Category Section -->
@@ -177,6 +149,7 @@
           {{ cat }}
         </button>
         }
+        <a routerLink="/products" class="menu-tab">View All →</a>
       </div>
     </div>
 
@@ -192,8 +165,8 @@
           <p class="catalog-desc">{{ item.description }}</p>
           <div class="catalog-foot">
             <strong class="catalog-price">{{ item.price }}</strong>
-            <button type="button" class="catalog-btn" (click)="addToCart(item)">
-              Add to Cart
+            <button type="button" class="catalog-btn" (click)="openOrderModal(item)">
+              Order →
             </button>
           </div>
         </div>
@@ -201,6 +174,78 @@
       }
     </div>
   </section>
+
+  @if (modalProduct(); as prod) {
+    <div class="modal-backdrop" (click)="closeOrderModal()">
+      <div class="order-modal" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <h3>Confirm Your Order</h3>
+          <button type="button" class="close-x" (click)="closeOrderModal()">✕</button>
+        </div>
+
+        <p class="modal-prod">
+          <strong>{{ prod.name }}</strong> • {{ prod.price }}
+        </p>
+
+        <form (submit)="submitOrder($event)">
+          <div class="field">
+            <label for="home-order-name">Your Name (Quick Login)</label>
+            <input
+              id="home-order-name"
+              type="text"
+              placeholder="Apna naam likhein..."
+              [ngModel]="customerName()"
+              (ngModelChange)="customerName.set($event)"
+              name="customerName"
+            />
+          </div>
+
+          <div class="field">
+            <label for="home-order-qty">Quantity</label>
+            <input
+              id="home-order-qty"
+              type="number"
+              min="1"
+              [ngModel]="orderQty()"
+              (ngModelChange)="orderQty.set($event)"
+              name="orderQty"
+            />
+          </div>
+
+          @if (modalError()) {
+            <p class="err-msg">{{ modalError() }}</p>
+          }
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" (click)="closeOrderModal()">Cancel</button>
+            <button type="submit" class="btn-confirm">Place Order →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  @if (placedOrder(); as ord) {
+    <div class="modal-backdrop" (click)="closeSuccessModal()">
+      <div class="order-modal success-modal" (click)="$event.stopPropagation()">
+        <div class="success-icon">🎉</div>
+        <h3>Order Placed!</h3>
+        <p class="success-sub">
+          Thank you, <strong>{{ ord.customer_name }}</strong>! Aapka order admin ko bhej diya gaya hai.
+        </p>
+        <div class="success-summary">
+          <div><span>Product</span><strong>{{ ord.product_name }}</strong></div>
+          <div><span>Quantity</span><strong>{{ ord.qty }}</strong></div>
+          <div><span>Total</span><strong>{{ ord.total_amount }}</strong></div>
+          <div><span>Status</span><strong>{{ ord.order_status }}</strong></div>
+        </div>
+        <div class="modal-actions center-actions">
+          <button type="button" class="btn-cancel" (click)="closeSuccessModal()">OK</button>
+          <a routerLink="/login" class="btn-confirm" (click)="closeSuccessModal()">View My Orders →</a>
+        </div>
+      </div>
+    </div>
+  }
 
   <!-- 5. Why Bake Break (4 Promise Cards) -->
   <section class="promise-section anim-fade delay-3">

@@ -1,17 +1,41 @@
-.bakery-home { background: #fcf4ec; margin: -1.5rem -2rem; padding: 0 3.5rem 4rem; }
+.bakery-home { background: #fcf4ec; padding: 0 3.5rem 4rem; }
 
 /* 1. Hero */
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  align-items: center;
-  gap: 1.5rem;
-  min-height: 470px;
-  margin: 0 -3.5rem 3rem;
-  padding: 1.5rem 3.5rem 2.5rem;
-  background: linear-gradient(180deg, #fde8d1 0%, #fff4e6 55%, #fde4c7 100%);
-  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  aspect-ratio: 1024 / 351;
+  min-height: 350px;
+  margin: 0 -3.5rem 2.5rem;
+  padding: calc(8rem + 1px) 3.5rem 2rem 9.5rem;
+  background: #f9f0df url('/images/bakery-hero-banner.jpg') center center / 100% 100% no-repeat;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: linear-gradient(90deg, #f9f0df 0%, #f8e7cd 50%, #eecea8 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(180deg, rgba(252, 244, 236, 0) 0%, #fcf4ec 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero-left { position: relative; z-index: 2; max-width: 520px; }
@@ -69,31 +93,6 @@
   background: #4e2e1c;
   transform: translateY(-2px);
 }
-
-.hero-right { position: relative; }
-.hero-stage { position: relative; width: 100%; max-width: 640px; height: 430px; margin-left: auto; display: flex; align-items: flex-end; justify-content: center; }
-.stage-arch { position: absolute; bottom: 26px; left: 22%; width: 320px; height: 320px; background: radial-gradient(circle at 40% 30%, #fff5e8 0%, #f7d6b5 100%); border-radius: 50% 50% 0 0; z-index: 0; }
-.stage-arch-sm { position: absolute; bottom: 26px; left: 0; width: 220px; height: 150px; background: radial-gradient(circle at 50% 20%, #fff6ea 0%, #f8dec2 100%); border-radius: 150px 150px 0 0; z-index: 0; }
-.stage-ring { position: absolute; bottom: 20px; right: -40px; width: 240px; height: 240px; border: 2px solid rgba(196, 132, 45, 0.5); border-radius: 50%; z-index: 0; }
-.stage-floor { position: absolute; bottom: 0; left: -10%; right: -10%; height: 42px; background: linear-gradient(180deg, #fff5e9 0%, #f5d8bc 100%); z-index: 0; }
-.podium { position: absolute; display: flex; flex-direction: column; align-items: center; }
-.pedestal { position: relative; border-radius: 0 0 18px 18px / 0 0 10px 10px; background: linear-gradient(90deg, #ecd1b6 0%, #fff5eb 45%, #e2be9b 100%); box-shadow: 0 14px 24px rgba(54, 31, 18, 0.14); }
-.pedestal::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 20px; border-radius: 50%; background: radial-gradient(ellipse at center, #fff9f2 0%, #f2d9c0 100%); }
-.food-img { position: relative; z-index: 2; display: block; object-fit: contain; filter: drop-shadow(0 12px 14px rgba(54, 31, 18, 0.2)); transition: transform 0.35s ease; }
-.podium:hover .food-img { transform: translateY(-6px) scale(1.03); }
-.podium-cupcake { left: 30%; bottom: 48px; z-index: 1; }
-.podium-cupcake .pedestal { width: 155px; height: 130px; }
-.food-cupcake { width: 136px; height: 152px; margin-bottom: -14px; animation: floatSlow 5s ease-in-out infinite; }
-.podium-croissant { left: 8%; bottom: 26px; z-index: 3; }
-.podium-croissant .pedestal { width: 195px; height: 28px; }
-.food-croissant { width: 174px; height: 112px; margin-bottom: -16px; animation: floatSlow 5.8s ease-in-out infinite reverse; }
-.podium-cake { left: 53%; bottom: 32px; z-index: 2; }
-.podium-cake .pedestal { width: 225px; height: 98px; }
-.food-cake { width: 196px; height: 168px; margin-bottom: -14px; animation: floatSlow 5.4s ease-in-out infinite; }
-.truffle-dot { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #7c4a2d, #361f12); box-shadow: 0 4px 8px rgba(54, 31, 18, 0.25); z-index: 4; }
-.td-1 { width: 15px; height: 15px; left: 4%; bottom: 36px; }
-.td-2 { width: 20px; height: 17px; left: 46%; bottom: 28px; }
-.td-3 { width: 18px; height: 18px; right: 7%; bottom: 22px; }
 
 /* 2. Our Specials */
 .specials-head {
@@ -228,12 +227,35 @@
 }
 
 @media (max-width: 760px) {
-  .bakery-home { margin: -1.5rem -1.25rem; padding: 0 1.25rem 2.5rem; }
-  .hero { grid-template-columns: 1fr; min-height: auto; margin: 0 -1.25rem 2.5rem; padding: 1.75rem 1.25rem 1rem; }
-  .hero-stage { height: 320px; transform: scale(0.82); transform-origin: center bottom; }
-  .specials-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 480px) {
-  .specials-grid { grid-template-columns: 1fr; }
+  .bakery-home { padding: 0 1rem 2.25rem; }
+  .hero {
+    flex-direction: column;
+    aspect-ratio: auto;
+    min-height: 0;
+    margin: 0 -1rem 1.75rem;
+    padding: 0;
+    background: #f9f0df;
+  }
+  .hero::before {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 225px;
+    background: url('/images/bakery-hero-banner.jpg') 84% bottom / 185% auto no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  }
+  .hero::after { display: none; }
+  .hero-left { max-width: 100%; padding: 0.5rem 1.1rem 1.5rem; }
+  .eyebrow-line { width: 52px; }
+  .hero h1 { font-size: 2.35rem; margin-bottom: 0.75rem; }
+  .hero-desc { font-size: 0.94rem; margin-bottom: 1.2rem; }
+  .hero-cta { padding: 0.75rem 1.5rem; font-size: 0.9rem; }
+  .specials-head h2 { font-size: 1.65rem; }
+  .specials-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+  .special-card { padding: 0.6rem; border-radius: 14px; }
+  .card-text h3 { font-size: 0.86rem; }
+  .card-sub { font-size: 0.72rem; }
+  .card-price { font-size: 0.86rem; }
+  .mini-cart-btn { width: 30px; height: 30px; font-size: 0.82rem; }
 }

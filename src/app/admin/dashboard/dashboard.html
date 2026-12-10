@@ -28,6 +28,80 @@
   }
 </section>
 
+<!-- Incoming Customer Orders -->
+<section class="panel" style="margin-top: 20px;">
+  <div class="panel-header">
+    <h2>Incoming Orders</h2>
+    <span class="panel-tag">{{ incomingOrders().length }} orders</span>
+  </div>
+
+  @if (ordersError()) {
+  <p style="color: crimson;">Error: {{ ordersError() }}</p>
+  } @else if (incomingOrders().length === 0) {
+  <p>Abhi koi naya order nahi aaya hai.</p>
+  } @else {
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ord of incomingOrders(); track ord.id) {
+        <tr>
+          <td><strong>#{{ ord.id }}</strong></td>
+          <td>{{ ord.customer_name }}</td>
+          <td>{{ ord.product_name }}</td>
+          <td>{{ ord.qty }}</td>
+          <td><strong>{{ ord.total_amount || ord.unit_price }}</strong></td>
+          <td>
+            <span
+              class="status-pill"
+              [class.delivered]="ord.order_status === 'Delivered'"
+              [class.shipped]="ord.order_status === 'Confirmed'"
+              [class.pending]="ord.order_status === 'Pending'"
+            >
+              {{ ord.order_status }}
+            </span>
+          </td>
+          <td>
+            @if (ord.order_status === 'Pending') {
+              <button
+                type="button"
+                class="btn-primary"
+                style="padding: 0.35rem 0.75rem; font-size: 0.8rem;"
+                (click)="updateOrderStatus(ord.id, 'Confirmed')"
+              >
+                Confirm
+              </button>
+            } @else if (ord.order_status === 'Confirmed') {
+              <button
+                type="button"
+                class="btn-secondary"
+                style="padding: 0.35rem 0.75rem; font-size: 0.8rem;"
+                (click)="updateOrderStatus(ord.id, 'Delivered')"
+              >
+                Mark Delivered
+              </button>
+            } @else {
+              <span style="font-size: 0.82rem; color: #16a34a;">Done ✓</span>
+            }
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</section>
+
 
 <!-- Contact Messages Panel -->
 <section id="messages" class="panel" style="margin-top: 20px;">

@@ -1,0 +1,88 @@
+<section class="login-page anim-fade">
+  <div class="login-card" [class.wide-card]="currentCustomer() !== null">
+    <span class="login-tag">BAKE BREAK • CUSTOMER ACCOUNT</span>
+
+    @if (currentCustomer(); as cust) {
+      <div class="account-head">
+        <div>
+          <h1>Welcome, {{ cust.customer_name }}!</h1>
+          <p class="login-sub">Aapke orders aur unka live confirmation status niche dikh raha hai.</p>
+        </div>
+        <div class="logged-actions">
+          <button type="button" class="btn-cream" (click)="refreshOrders(cust.id)">Refresh</button>
+          <a routerLink="/products" class="btn-espresso">Order More →</a>
+          <button type="button" class="btn-logout" (click)="onLogout()">Logout</button>
+        </div>
+      </div>
+
+      @if (errorMsg()) {
+        <p class="err-msg">{{ errorMsg() }}</p>
+      }
+
+      <div class="orders-box">
+        <h2>My Orders ({{ myOrders().length }})</h2>
+        @if (myOrders().length === 0) {
+          <p class="empty-orders">Aapne abhi tak koi order place nahi kiya hai.</p>
+        } @else {
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (ord of myOrders(); track ord.id) {
+                  <tr>
+                    <td><strong>#{{ ord.id }}</strong></td>
+                    <td>{{ ord.product_name }}</td>
+                    <td>{{ ord.qty }}</td>
+                    <td><strong>{{ ord.total_amount || ord.unit_price }}</strong></td>
+                    <td>
+                      <span
+                        class="status-pill"
+                        [class.confirmed]="ord.order_status === 'Confirmed'"
+                        [class.delivered]="ord.order_status === 'Delivered'"
+                      >
+                        {{ ord.order_status }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    } @else {
+      <h1>Quick Login</h1>
+      <p class="login-sub">Apna naam likhein aur turant Bake Break treats order karein.</p>
+
+      <form class="login-form" (submit)="onLogin($event)">
+        <div class="field">
+          <label for="user-name">Your Name</label>
+          <input
+            id="user-name"
+            type="text"
+            placeholder="e.g. Ananya"
+            [ngModel]="nameInput()"
+            (ngModelChange)="nameInput.set($event)"
+            name="userName"
+          />
+        </div>
+
+        @if (errorMsg()) {
+          <p class="err-msg">{{ errorMsg() }}</p>
+        }
+
+        <button type="submit" class="btn-espresso full-btn" [disabled]="loading()">
+          {{ loading() ? 'Logging in...' : 'Continue & Login →' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>
