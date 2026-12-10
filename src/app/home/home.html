@@ -40,7 +40,12 @@
 
     <div class="specials-grid">
       @for (item of specials(); track item.id) {
-      <article class="special-card">
+      <article
+        class="special-card"
+        [routerLink]="['/products']"
+        [queryParams]="{ category: item.name }"
+        style="cursor: pointer;"
+      >
         <div class="arch-box">
           <img [src]="item.image" [alt]="item.name" />
         </div>
@@ -56,7 +61,7 @@
 
           <button type="button"
                   class="mini-cart-btn"
-                  (click)="addToCart(item)"
+                  (click)="addToCart(item); $event.stopPropagation();"
                   aria-label="Add to cart">
             🛒
           </button>

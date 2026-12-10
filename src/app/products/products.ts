@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { OrderRow, OrderService } from '../order.service';
 import { supabase } from '../supabase';
 
@@ -30,6 +30,7 @@ export interface CategoryCard {
 })
 export class SiteProducts implements OnInit {
   private readonly orderService = inject(OrderService);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly products = signal<BackendProduct[]>([]);
   protected readonly categoryCards = signal<CategoryCard[]>([]);
@@ -79,6 +80,12 @@ export class SiteProducts implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    this.route.queryParamMap.subscribe((params) => {
+      const cat = params.get('category');
+      if (cat) {
+        this.selectedCategory.set(cat);
+      }
+    });
     await Promise.all([this.loadCategories(), this.loadProducts()]);
   }
 

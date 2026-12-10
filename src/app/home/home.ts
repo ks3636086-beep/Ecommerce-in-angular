@@ -67,7 +67,7 @@ export class Home implements OnInit {
       name: 'Red Velvet Cake',
       subtitle: 'Classic Layer',
       description: 'A timeless classic with cream cheese frosting.',
-      price: '$7.00',
+      price: '?299',
       image: '/images/menu-redvelvet.png',
     },
     {
@@ -76,7 +76,7 @@ export class Home implements OnInit {
       name: 'Chocolate',
       subtitle: 'Fudge Cake',
       description: 'Rich dark chocolate sponge with silky ganache.',
-      price: '$7.00',
+      price: '?299',
       image: '/images/menu-fudge.png',
     },
     {
@@ -85,7 +85,7 @@ export class Home implements OnInit {
       name: 'Carrot Cake',
       subtitle: 'Spiced Walnut',
       description: 'Moist spiced carrot cake topped with cream cheese.',
-      price: '$6.50',
+      price: '?249',
       image: '/images/menu-carrot.png',
     },
     {
@@ -94,7 +94,7 @@ export class Home implements OnInit {
       name: 'Butterscotch',
       subtitle: 'Cake',
       description: 'Golden caramel sponge with crunchy praline.',
-      price: '$6.50',
+      price: '?249',
       image: '/images/menu-butterscotch.png',
     },
     {
@@ -103,7 +103,7 @@ export class Home implements OnInit {
       name: 'Classic Croissant',
       subtitle: 'Butter Flaky',
       description: 'Golden laminated pastry baked crisp every morning.',
-      price: '$4.00',
+      price: '?149',
       image: '/images/hero-croissant.png',
     },
     {
@@ -112,7 +112,7 @@ export class Home implements OnInit {
       name: 'Blueberry Tart',
       subtitle: 'Fresh Berry',
       description: 'Crisp tart shell with vanilla custard and berries.',
-      price: '$6.00',
+      price: '?229',
       image: '/images/menu-tart.png',
     },
     {
@@ -121,7 +121,7 @@ export class Home implements OnInit {
       name: 'Vanilla Cupcake',
       subtitle: 'Swirl Frosting',
       description: 'Light sponge topped with whipped buttercream.',
-      price: '$4.50',
+      price: '?179',
       image: '/images/hero-cupcake.png',
     },
     {
@@ -130,7 +130,7 @@ export class Home implements OnInit {
       name: 'Strawberry Macaron',
       subtitle: 'French Classic',
       description: 'Delicate almond meringue filled with berry cream.',
-      price: '$3.50',
+      price: '?129',
       image: '/images/menu-macaron.png',
     },
     {
@@ -139,7 +139,7 @@ export class Home implements OnInit {
       name: 'Choco Chip Stack',
       subtitle: 'Warm Baked',
       description: 'Crisp almond shells and golden chocolate chip cookies.',
-      price: '$5.50',
+      price: '?219',
       image: '/images/menu-cookies.png',
     },
     {
@@ -148,7 +148,7 @@ export class Home implements OnInit {
       name: 'Strawberry Macaron',
       subtitle: 'Box of 4',
       description: 'Crisp almond shells with velvety berry ganache.',
-      price: '$3.50',
+      price: '?129',
       image: '/images/menu-macaron.png',
     },
     {
@@ -157,7 +157,7 @@ export class Home implements OnInit {
       name: 'Caramel Crunch',
       subtitle: 'Butterscotch',
       description: 'Toasted butterscotch treat with sea salt.',
-      price: '$4.00',
+      price: '?149',
       image: '/images/menu-butterscotch.png',
     },
     {
@@ -166,7 +166,7 @@ export class Home implements OnInit {
       name: 'Spiced Walnut',
       subtitle: 'Classic Bake',
       description: 'Warm cinnamon-spiced treat with roasted walnuts.',
-      price: '$4.25',
+      price: '?169',
       image: '/images/menu-carrot.png',
     },
     {
@@ -175,7 +175,7 @@ export class Home implements OnInit {
       name: 'Classic Croissant',
       subtitle: 'French Butter',
       description: 'Flaky, golden-baked layers made with pure butter.',
-      price: '$4.00',
+      price: '?149',
       image: '/images/hero-croissant.png',
     },
     {
@@ -184,7 +184,7 @@ export class Home implements OnInit {
       name: 'Brioche Loaf',
       subtitle: 'Artisan Bake',
       description: 'Pillow-soft golden brioche baked fresh each morning.',
-      price: '$5.50',
+      price: '?219',
       image: '/images/menu-butterscotch.png',
     },
     {
@@ -193,7 +193,7 @@ export class Home implements OnInit {
       name: 'Berry Tartlet',
       subtitle: 'Sweet Crust',
       description: 'Crisp baked pastry crust with fresh blueberries.',
-      price: '$5.00',
+      price: '?199',
       image: '/images/menu-tart.png',
     },
     {
@@ -202,7 +202,7 @@ export class Home implements OnInit {
       name: 'Chocolate Swirl',
       subtitle: 'Babka',
       description: 'Braided sweet bread layered with dark chocolate.',
-      price: '$6.25',
+      price: '?239',
       image: '/images/hero-cake.png',
     },
     {
@@ -211,7 +211,7 @@ export class Home implements OnInit {
       name: 'Artisan Latte',
       subtitle: 'Hot Brew',
       description: 'Double-shot espresso topped with silky microfoam.',
-      price: '$4.50',
+      price: '?179',
       image: '/images/menu-coffee.png',
     },
     {
@@ -220,7 +220,7 @@ export class Home implements OnInit {
       name: 'Mocha Pairing',
       subtitle: 'Coffee & Cake',
       description: 'Rich espresso paired with chocolate truffle.',
-      price: '$6.50',
+      price: '?249',
       image: '/images/hero-cake.png',
     },
     {
@@ -229,7 +229,7 @@ export class Home implements OnInit {
       name: 'Vanilla Cappuccino',
       subtitle: 'Creamy Foam',
       description: 'Smooth roast infused with Madagascar vanilla.',
-      price: '$4.75',
+      price: '?189',
       image: '/images/hero-cupcake.png',
     },
     {
@@ -238,7 +238,7 @@ export class Home implements OnInit {
       name: 'Croissant Combo',
       subtitle: 'Morning Set',
       description: 'Fresh butter croissant served with hot coffee.',
-      price: '$7.50',
+      price: '?319',
       image: '/images/hero-croissant.png',
     },
     {
@@ -247,7 +247,7 @@ export class Home implements OnInit {
       name: 'Strawberry Shake',
       subtitle: 'Chilled',
       description: 'Creamy iced strawberry shake with whipped cream.',
-      price: '$5.25',
+      price: '?209',
       image: '/images/menu-beverage.png',
     },
     {
@@ -256,7 +256,7 @@ export class Home implements OnInit {
       name: 'Caramel Latte',
       subtitle: 'Hot Sip',
       description: 'Velvety steamed milk with house caramel drizzle.',
-      price: '$4.75',
+      price: '?189',
       image: '/images/menu-coffee.png',
     },
     {
@@ -265,7 +265,7 @@ export class Home implements OnInit {
       name: 'Berry Cooler',
       subtitle: 'Sparkling',
       description: 'Refreshing blueberry infusion over crushed ice.',
-      price: '$4.25',
+      price: '?169',
       image: '/images/menu-tart.png',
     },
     {
@@ -274,7 +274,7 @@ export class Home implements OnInit {
       name: 'Hot Chocolate',
       subtitle: 'Belgian Dark',
       description: 'Rich melted dark chocolate with whipped cream.',
-      price: '$4.95',
+      price: '?195',
       image: '/images/menu-fudge.png',
     },
   ];

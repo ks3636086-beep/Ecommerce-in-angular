@@ -163,10 +163,9 @@ export class OrderService {
   }
 
   private calculateTotal(unitPrice: string, qty: number): string {
-    const prefix = unitPrice.trim().startsWith('$') ? '$' : '₹';
     const num = parseFloat(unitPrice.replace(/[^0-9.]/g, '')) || 0;
     const total = num * qty;
-    return `${prefix}${Number.isInteger(total) ? total : total.toFixed(2)}`;
+    return `₹${Number.isInteger(total) ? total : total.toFixed(2)}`;
   }
 
   private readStoredCustomer(): CustomerUser | null {
