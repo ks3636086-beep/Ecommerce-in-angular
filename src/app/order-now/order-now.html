@@ -1,0 +1,153 @@
+<section class="order-now-page anim-fade">
+  <div class="blended-hero full-bleed order-hero">
+    <div class="blended-hero-copy">
+      <span class="tag">DELIVERY &amp; PICKUP • BAKE BREAK</span>
+      <h1>Order Fresh From Your Nearest Kitchen</h1>
+      <p>Choose your city or locality to explore open Bake Break outlets, timings, and instant ordering.</p>
+    </div>
+  </div>
+
+  <!-- Top Location Strip -->
+  <div class="location-bar">
+    <button type="button" class="loc-btn" (click)="useMyLocation()">
+      ⌖ Use my location
+    </button>
+
+    <select
+      class="loc-select"
+      [ngModel]="selectedCity()"
+      (ngModelChange)="onCityChange($event)"
+      aria-label="Select City"
+    >
+      <option value="All">Select City (All)</option>
+      @for (c of cities(); track c) {
+        @if (c !== 'All') {
+          <option [value]="c">{{ c }}</option>
+        }
+      }
+    </select>
+
+    <select
+      class="loc-select"
+      [ngModel]="selectedLocality()"
+      (ngModelChange)="selectedLocality.set($event)"
+      aria-label="Select Locality"
+    >
+      <option value="All">Select Locality (All)</option>
+      @for (l of localities(); track l) {
+        @if (l !== 'All') {
+          <option [value]="l">{{ l }}</option>
+        }
+      }
+    </select>
+  </div>
+
+  @if (locationMsg()) {
+    <p class="loc-msg">{{ locationMsg() }}</p>
+  }
+
+  <div class="order-container">
+    <!-- Filter Pills -->
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <button
+          type="button"
+          class="f-pill"
+          [class.active]="filterVeg()"
+          (click)="filterVeg.set(!filterVeg())"
+        >
+          Veg Only
+        </button>
+        <button
+          type="button"
+          class="f-pill"
+          [class.active]="filterOpen()"
+          (click)="filterOpen.set(!filterOpen())"
+        >
+          Open Now
+        </button>
+        <button
+          type="button"
+          class="f-pill"
+          [class.active]="filterDelivery()"
+          (click)="filterDelivery.set(!filterDelivery())"
+        >
+          Delivery Available
+        </button>
+      </div>
+      <span class="results-count">{{ filteredStores().length }} bakeries found</span>
+    </div>
+
+    <!-- Split Layout: Left Store Cards + Right Map -->
+    <div class="locator-grid">
+      <div class="stores-list">
+        @for (store of filteredStores(); track store.id) {
+          <article
+            class="store-card"
+            [class.selected]="selectedStore().id === store.id"
+            (click)="selectStore(store)"
+          >
+            <div class="store-top">
+              <div class="store-logo-box">
+                <img src="/images/bake-break-logo.png" alt="Bake Break" />
+              </div>
+
+              <div class="store-meta">
+                <div class="store-title-row">
+                  <h3>{{ store.name }}</h3>
+                  <span class="open-pill">● Open</span>
+                  <a routerLink="/products" class="view-store">View Menu →</a>
+                </div>
+                <p class="store-info">🕒 Store hours: {{ store.hours }}</p>
+                <p class="store-info">📍 {{ store.address }}</p>
+                <div class="mode-badges">
+                  @if (store.delivery) {
+                    <span class="badge-del">🚚 Delivery</span>
+                  }
+                  @if (store.pickup) {
+                    <span class="badge-pick">🛍️ Pickup</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="store-actions">
+              <div class="small-btns">
+                <a href="tel:{{ store.phone }}" class="sq-btn" aria-label="Call store">📞</a>
+                <a routerLink="/contact" class="sq-btn" aria-label="Store info">📍</a>
+              </div>
+              <a routerLink="/products" class="order-online-btn">Order Online →</a>
+            </div>
+          </article>
+        } @empty {
+          <p class="empty-msg">No bakeries matched your filter.</p>
+        }
+      </div>
+
+      <!-- Right Interactive Map Panel -->
+      <aside class="map-panel">
+        <div class="map-card">
+          <div class="map-popup">
+            <div class="popup-head">
+              <strong>{{ selectedStore().name }}</strong>
+              <span class="open-pill">● Open</span>
+            </div>
+            <p>{{ selectedStore().locality }}, {{ selectedStore().city }}</p>
+            <p class="popup-addr">{{ selectedStore().address }}</p>
+            <div class="popup-btns">
+              <a routerLink="/contact" class="btn-outline">Directions</a>
+              <a routerLink="/products" class="btn-solid">Order Online →</a>
+            </div>
+          </div>
+
+          <iframe
+            title="Bake Break Store Locations"
+            class="map-frame"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=75.78%2C30.86%2C75.92%2C30.94&amp;layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

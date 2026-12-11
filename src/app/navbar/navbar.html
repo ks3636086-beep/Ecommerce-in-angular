@@ -19,25 +19,14 @@
       >
         Home
       </a>
-
-      <div class="dropdown">
-        <button type="button" class="dropdown-btn" (click)="toggleDropdown()">
-          Menu <span class="arrow">▾</span>
-        </button>
-
-        @if (isDropdownOpen()) {
-          <div class="dropdown-menu">
-            @for (cat of categories; track cat) {
-              <a routerLink="/" fragment="menu" (click)="closeMenus()">{{ cat }}</a>
-            }
-          </div>
-        }
-      </div>
-
-      <a routerLink="/" fragment="specials" (click)="closeMenus()">Our Specials</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">About Us</a>
       <a routerLink="/products" routerLinkActive="active" (click)="closeMenus()">Products</a>
-      <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">Our Story</a>
+      <a routerLink="/order-now" routerLinkActive="active" (click)="closeMenus()">Order Now</a>
       <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">Contact</a>
+      <a routerLink="/speciality-cakes" routerLinkActive="active" (click)="closeMenus()">
+        Speciality Cakes
+      </a>
+      <a routerLink="/blogs" routerLinkActive="active" (click)="closeMenus()">Blogs</a>
       <a routerLink="/login" routerLinkActive="active" class="mobile-only-link" (click)="closeMenus()">
         {{ currentUser() ? 'My Orders (' + currentUser() + ')' : 'Customer Login' }}
       </a>

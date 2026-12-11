@@ -3,6 +3,9 @@ import { Home } from './home/home';
 import { About } from './about/about';
 import { Contact } from './contact/contact';
 import { SiteProducts } from './products/products';
+import { OrderNow } from './order-now/order-now';
+import { SpecialityCakes } from './speciality-cakes/speciality-cakes';
+import { Blogs } from './blogs/blogs';
 import { Login } from './login/login';
 import { Admin } from './admin/admin';
 import { Dashboard } from './admin/dashboard/dashboard';
@@ -16,6 +19,9 @@ export const routes: Routes = [
   { path: 'about', component: About, title: 'Our Story • Bake Break' },
   { path: 'contact', component: Contact, title: 'Contact • Bake Break' },
   { path: 'products', component: SiteProducts, title: 'Products • Bake Break' },
+  { path: 'order-now', component: OrderNow, title: 'Order Now • Bake Break' },
+  { path: 'speciality-cakes', component: SpecialityCakes, title: 'Speciality Cakes • Bake Break' },
+  { path: 'blogs', component: Blogs, title: 'Blogs • Bake Break' },
   { path: 'login', component: Login, title: 'My Account • Bake Break' },
   { path: 'admin/login', component: AdminLogin, title: 'Admin Login • Bake Break' },
   {

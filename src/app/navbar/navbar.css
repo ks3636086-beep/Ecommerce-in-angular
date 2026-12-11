@@ -1,7 +1,15 @@
-.navbar {
+:host {
   position: sticky;
   top: 0;
   z-index: 1000;
+  display: block;
+  width: 100%;
+}
+
+.navbar {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
   background: linear-gradient(90deg, #f9f0df 0%, #f8e7cd 50%, #eecea8 100%);
 }
 
@@ -31,15 +39,16 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
 .nav-links > a,
 .dropdown-btn {
   color: #5c4033;
   text-decoration: none;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 500;
+  white-space: nowrap;
   background: none;
   border: none;
   cursor: pointer;

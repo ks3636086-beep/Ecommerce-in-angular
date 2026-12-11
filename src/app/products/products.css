@@ -1,33 +1,19 @@
 .products-page {
   background: #fcf4ec;
-  padding: 2rem 3.5rem 3.5rem;
+  padding: 0 3.5rem 3.5rem;
   min-height: 75vh;
 }
 
 .products-hero {
-  background: linear-gradient(135deg, #f8e2d0 0%, #f5d8c2 100%);
-  border-radius: 22px;
-  padding: 2rem 2.25rem;
-  margin-bottom: 1.5rem;
+  background-image: linear-gradient(
+      90deg,
+      #f9f0df 0%,
+      rgba(249, 240, 223, 0.9) 42%,
+      rgba(249, 240, 223, 0.16) 72%,
+      transparent 100%
+    ),
+    url('/images/hero-products-banner.jpg');
 }
-
-.tag {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #c97b42;
-  margin-bottom: 0.45rem;
-}
-
-.products-hero h1 {
-  font-family: Georgia, serif;
-  color: #361f12;
-  font-size: clamp(1.8rem, 3.4vw, 2.65rem);
-  margin: 0 0 0.4rem;
-}
-
-.products-hero p { margin: 0; color: #5c4033; }
 
 /* Top Category Cards */
 .top-cats {
@@ -98,8 +84,7 @@
 .status-text { color: #6d5243; padding: 1rem 0; }
 
 @media (max-width: 760px) {
-  .products-page { padding: 1.25rem 1rem 2.5rem; }
-  .products-hero { padding: 1.5rem 1.25rem; }
+  .products-page { padding: 0 1rem 2.5rem; }
   .top-cats { grid-template-columns: repeat(2, 1fr); }
   .search-input, .filter-select { width: 100%; max-width: none; }
   .filter-group { width: 100%; }

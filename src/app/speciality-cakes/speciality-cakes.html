@@ -1,0 +1,107 @@
+@if (selectedCake(); as cake) {
+  <!-- DETAIL VIEW (Call & Email) -->
+  <section class="detail-page anim-fade">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>›</span>
+      <button type="button" class="crumb-btn" (click)="backToCollection()">Speciality Cakes</button>
+      <span>›</span>
+      <span class="curr-crumb">{{ cake.name }}</span>
+    </nav>
+
+    <div class="detail-grid">
+      <div class="detail-img-box">
+        <img [src]="cake.image" [alt]="cake.name" />
+      </div>
+
+      <div class="detail-info">
+        <span class="veg-tag">▲ {{ cake.collection }}</span>
+        <h1>{{ cake.name }}</h1>
+        <strong class="detail-price">{{ cake.price }}</strong>
+
+        <p class="detail-desc">
+          {{ expandedDesc() ? cake.fullDesc : cake.shortDesc }}
+        </p>
+        <button
+          type="button"
+          class="read-more-link"
+          (click)="expandedDesc.set(!expandedDesc())"
+        >
+          {{ expandedDesc() ? 'Show less' : 'Read more' }}
+        </button>
+
+        <p class="order-note">Made to order — call or email us to place your order.</p>
+
+        <div class="contact-actions">
+          <a href="tel:+919876543210" class="btn-call">📞 Call Now</a>
+          <a [href]="emailHref(cake)" class="btn-email">✉️ Email Us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- You May Also Like -->
+    <div class="related-section">
+      <h2>You May Also Like</h2>
+      <div class="related-grid">
+        @for (item of relatedCakes(); track item.id) {
+          <article class="related-card">
+            <div class="related-img-box">
+              <img [src]="item.image" [alt]="item.name" />
+            </div>
+            <h3>{{ item.name }}</h3>
+            <button type="button" class="view-item-btn" (click)="openCake(item)">
+              View Item
+            </button>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <!-- COLLECTION VIEW -->
+  <section class="speciality-page anim-fade">
+    <header class="spec-banner">
+      <span class="heart h-left" aria-hidden="true">♥</span>
+      <span class="heart h-right" aria-hidden="true">♥</span>
+      <h1>Speciality Cakes</h1>
+      <div class="diamond-row" aria-hidden="true">♦ ♦ ♦ ♦</div>
+      <p>
+        Our made-to-order range of speciality cakes is here to make any celebration great! From
+        Bake Break classic cakes to gourmet cakes to customized theme cakes, we have something for
+        every special occasion.
+      </p>
+      <div class="banner-cakes">
+        <img src="/images/menu-butterscotch.png" alt="Celebration Cake" />
+        <img src="/images/menu-redvelvet.png" alt="Red Velvet Cake" />
+        <img src="/images/hero-cake.png" alt="Chocolate Cake" />
+      </div>
+    </header>
+
+    <div class="classics-section">
+      <div class="classics-head">
+        <h2>Bake Break Classics</h2>
+        <div class="diamond-row" aria-hidden="true">♦ ♦ ♦ ♦</div>
+        <p>Our curated range of signature cakes, made to order for your celebrations.</p>
+      </div>
+
+      <div class="classics-box">
+        <div class="classics-grid">
+          @for (cake of visibleCakes(); track cake.id) {
+            <button type="button" class="classic-card" (click)="openCake(cake)">
+              <div class="classic-img-box">
+                <img [src]="cake.image" [alt]="cake.name" />
+              </div>
+              <span class="classic-name">{{ cake.name | uppercase }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="view-all-wrap">
+        <button type="button" class="view-all-btn" (click)="showAll.set(!showAll())">
+          {{ showAll() ? 'SHOW LESS' : 'VIEW ALL' }}
+        </button>
+      </div>
+    </div>
+  </section>
+}

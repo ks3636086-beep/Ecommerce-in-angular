@@ -1,0 +1,28 @@
+<section class="blogs-page anim-fade">
+  <div class="blended-hero blogs-hero">
+    <div class="blended-hero-copy">
+      <span class="tag">BAKE BREAK JOURNAL</span>
+      <h1>Stories from Our Oven</h1>
+      <p>Baking tips, cake guides, and sweet updates from our kitchen.</p>
+    </div>
+  </div>
+
+  <div class="blogs-grid">
+    @for (post of posts; track post.id) {
+      <article class="blog-card">
+        <div class="blog-img-box">
+          <span class="blog-tag">{{ post.tag }}</span>
+          <img [src]="post.image" [alt]="post.title" />
+        </div>
+        <div class="blog-body">
+          <span class="blog-date">{{ post.date }}</span>
+          <h2>{{ post.title }}</h2>
+          <p>{{ expandedId() === post.id ? post.full : post.summary }}</p>
+          <button type="button" class="read-btn" (click)="togglePost(post.id)">
+            {{ expandedId() === post.id ? 'Show Less ↑' : 'Read More →' }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

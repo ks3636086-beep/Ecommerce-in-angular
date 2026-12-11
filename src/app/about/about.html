@@ -1,59 +1,187 @@
 <section class="about-page anim-fade">
-  <div class="about-hero">
-    <span class="tag">OUR STORY • BAKE BREAK</span>
-    <h1>Sweetness Crafted Fresh, Every Single Morning</h1>
-    <p>
-      At Bake Break Bakery &amp; Desserts, we believe every coffee break and celebration
-      deserves handcrafted cakes, flaky croissants, and melt-in-the-mouth pastries.
-    </p>
-    <div class="hero-actions">
-      <a routerLink="/" fragment="menu" class="btn-espresso">Explore Our Menu →</a>
-      <a routerLink="/contact" class="btn-cream">Order Custom Cake</a>
-    </div>
-  </div>
-
-  <div class="stats-grid">
-    @for (item of stats; track item.label) {
-      <div class="stat-card">
-        <h2>{{ item.value }}</h2>
-        <p>{{ item.label }}</p>
+  <!-- 1. Blended Hero -->
+  <div class="blended-hero about-hero">
+    <div class="blended-hero-copy">
+      <span class="tag">OUR STORY • BAKE BREAK</span>
+      <h1>{{ heroSlides[heroSlide()].title }}</h1>
+      <p>{{ heroSlides[heroSlide()].desc }}</p>
+      <div class="hero-actions">
+        <a routerLink="/products" class="btn-espresso">Read More</a>
+        <a routerLink="/order-now" class="btn-cream">Order Now</a>
       </div>
-    }
-  </div>
-
-  <div class="story-section">
-    <div class="story-text">
-      <h2>How Bake Break Started</h2>
-      <p>
-        Born from a passion for classic French pastries and rich celebration cakes, Bake Break
-        started as a small neighborhood oven dedicated to honest, comforting flavours.
-      </p>
-      <p>
-        From our signature Chocolate Truffle Cake to warm morning butter croissants and pastel
-        macarons, every recipe is tested for pure joy in every bite.
-      </p>
     </div>
-
-    <div class="story-box">
-      <h3>Our Bakery Promise</h3>
-      <ul>
-        <li>Freshly baked batches every morning at 6 AM</li>
-        <li>Real dairy butter, Belgian cocoa, and seasonal fruits</li>
-        <li>Hygienic kitchen &amp; eco-friendly gift packaging</li>
-        <li>Friendly team for custom party &amp; corporate boxes</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="features-section">
-    <h2>Why Guests Love Bake Break</h2>
-    <div class="features-grid">
-      @for (feat of highlights; track feat.title) {
-        <div class="feature-card">
-          <h3>{{ feat.title }}</h3>
-          <p>{{ feat.desc }}</p>
-        </div>
+    <div class="hero-dots" aria-label="Hero slides">
+      @for (s of heroSlides; track s.title; let i = $index) {
+        <button
+          type="button"
+          class="dot-btn"
+          [class.active]="heroSlide() === i"
+          (click)="heroSlide.set(i)"
+          [attr.aria-label]="'Slide ' + (i + 1)"
+        ></button>
       }
+    </div>
+  </div>
+
+  <!-- 2. Welcome To Our Store -->
+  <div class="welcome-section">
+    <h2>Welcome To Bake Break</h2>
+    <p class="section-sub">
+      Indulge in freshly baked cakes, pastries, cookies, and artisan coffee crafted with care and
+      the finest ingredients to make every break special.
+    </p>
+    <div class="welcome-cats">
+      @for (cat of storeCategories; track cat.name) {
+        <a routerLink="/products" [queryParams]="{ category: cat.name }" class="welcome-cat-card">
+          <div class="cat-thumb">
+            <img [src]="cat.image" [alt]="cat.name" />
+          </div>
+          <span>{{ cat.name }}</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <!-- 3. About Bake Break Split -->
+  <div class="about-split">
+    <div class="about-split-img">
+      <img src="/images/about-cupcakes.jpg" alt="Bake Break Cupcakes" />
+    </div>
+    <div class="about-split-copy">
+      <h2>About<br />Bake Break</h2>
+      <p>
+        Bake Break brings joy with every bite. We bake fresh cakes, cupcakes, croissants, and
+        pastries daily at 6 AM using real dairy butter and quality ingredients to make every
+        celebration unforgettable.
+      </p>
+      @if (showFullStory()) {
+        <p class="extra-story">
+          From custom birthday cakes to warm evening coffee pairings, our hygienic kitchen and
+          eco-friendly gift boxes ensure pure sweetness delivered right to your doorstep.
+        </p>
+      }
+      <button
+        type="button"
+        class="btn-espresso"
+        (click)="showFullStory.set(!showFullStory())"
+      >
+        {{ showFullStory() ? 'Show Less' : 'Read More' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. Our Featured Food -->
+  <div class="featured-section">
+    <h2>Our Featured Food</h2>
+    <p class="section-sub left">
+      Discover our signature bakes — fresh cakes, flaky croissants, cookies, and pastries made
+      daily with love.
+    </p>
+
+    <div class="featured-grid">
+      @for (item of visibleFeatured(); track item.name) {
+        <a routerLink="/products" class="featured-card">
+          <div class="featured-img">
+            <img [src]="item.image" [alt]="item.name" />
+          </div>
+          <div class="featured-meta">
+            <strong>{{ item.price }}</strong>
+            <span>{{ item.name }}</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="pager-row">
+      <button
+        type="button"
+        class="pager-btn"
+        [class.active]="featuredPage() === 0"
+        (click)="setFeaturedPage(0)"
+      >
+        ← Previous
+      </button>
+      <button
+        type="button"
+        class="pager-btn"
+        [class.active]="featuredPage() === 1"
+        (click)="setFeaturedPage(1)"
+      >
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. App Is Soon On App Store -->
+  <div class="app-section">
+    <div class="app-phones">
+      <div class="phone-frame phone-dark">
+        <div class="phone-top">Bake Break</div>
+        <div class="phone-search">Search cakes, pastries...</div>
+        <div class="phone-mini-grid">
+          <div class="pm-card">
+            <img src="/images/menu-redvelvet.png" alt="Red Velvet" />
+            <span>Red Velvet</span>
+          </div>
+          <div class="pm-card">
+            <img src="/images/hero-croissant.png" alt="Croissant" />
+            <span>Croissant</span>
+          </div>
+          <div class="pm-card">
+            <img src="/images/menu-tart.png" alt="Berry Tart" />
+            <span>Berry Tart</span>
+          </div>
+          <div class="pm-card">
+            <img src="/images/menu-latte.png" alt="Latte" />
+            <span>Caramel Latte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame phone-light">
+        <div class="phone-top">Order Detail</div>
+        <img src="/images/hero-cake.png" alt="Chocolate Cake" class="phone-hero-img" />
+        <div class="phone-detail">
+          <strong>Chocolate Truffle</strong>
+          <span>₹799 • Freshly Baked</span>
+          <div class="phone-cta">Order Now</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-copy">
+      <h2>App Is Soon<br />On App Store</h2>
+      <p>
+        Get ready for sweet treats at your fingertips! The Bake Break app is launching soon on
+        the App Store and Google Play.
+      </p>
+      <div class="store-badges">
+        <span class="store-badge"> App Store</span>
+        <span class="store-badge">▶ Google Play</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Best Sell Food In This Week! -->
+  <div class="bestsell-section">
+    <div class="bestsell-copy">
+      <h2>Best Sell<br />Food In This Week!</h2>
+      <div class="bestsell-rating">
+        <strong class="bestsell-price">₹599</strong>
+        <span class="stars" aria-label="5 stars">★ ★ ★ ★ ★</span>
+      </div>
+      <p>
+        Our chocolate cake is a decadent delight, baked with rich cocoa and layered with silky
+        frosting.
+      </p>
+      <p>
+        Moist, fluffy, and irresistibly smooth, it’s the perfect indulgence to sweeten
+        celebrations, brighten moods, and satisfy every chocolate lover’s craving.
+      </p>
+      <a routerLink="/products" class="btn-espresso">Buy Now</a>
+    </div>
+    <div class="bestsell-img">
+      <img src="/images/about-pastry-cutout.jpg" alt="Berry Chocolate Pastry Slice" />
     </div>
   </div>
 </section>
