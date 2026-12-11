@@ -247,3 +247,9 @@
     display: flex;
   }
 }
+
+@media (max-width: 760px) {
+  .navbar {
+    background: #f6e2cb;
+  }
+}
