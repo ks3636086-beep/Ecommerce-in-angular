@@ -133,6 +133,7 @@
 /* 3. About Split (Full Width) */
 .about-split,
 .bestsell-section {
+  background: #fcf4ec;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -146,8 +147,7 @@
   max-width: 460px;
   display: block;
   margin: 0 auto;
-  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
+  mix-blend-mode: multiply;
 }
 
 .bestsell-img {

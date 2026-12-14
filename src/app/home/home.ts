@@ -1,6 +1,7 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import AOS from 'aos';
 import { CartService } from '../cart.service';
 import { OrderRow, OrderService } from '../order.service';
 import { supabase } from '../supabase'; // folder level ke hisaab se path check karein (jaise ../supabase ya ../../supabase)
@@ -39,9 +40,53 @@ export interface CatalogProduct {
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit {
+export class Home implements OnInit, OnDestroy {
   private readonly cart = inject(CartService);
   private readonly orderService = inject(OrderService);
+  private reviewTimer: ReturnType<typeof setInterval> | null = null;
+  private menuTimer: ReturnType<typeof setInterval> | null = null;
+  private heroTimer: ReturnType<typeof setInterval> | null = null;
+
+  protected readonly heroBanners = [
+    '/images/bakery-hero-banner.jpg',
+    '/images/bakery-hero-banner-2.jpg',
+    '/images/bakery-hero-banner-3.jpg',
+  ];
+  protected readonly activeHeroIndex = signal(0);
+  protected readonly activeHeroBanner = computed(
+    () => this.heroBanners[this.activeHeroIndex()]
+  );
+
+  protected readonly guestReviews = [
+    {
+      name: 'Ananya Sharma',
+      role: 'Cake lover',
+      quote:
+        '“I ordered a Chocolate Truffle Cake for my birthday and it was divine. The layers were moist and rich, and the ganache was silky smooth. Everyone at our party loved every single bite!”',
+      topSticker: '🎂',
+      bottomSticker: '🍓',
+    },
+    {
+      name: 'Rohan Verma',
+      role: 'Pastry regular',
+      quote:
+        '“Flakiest butter croissants in town, and the pastel strawberry macarons literally melt in your mouth. You can tell every detail is baked fresh with care and real butter.”',
+      topSticker: '🥐',
+      bottomSticker: '☕',
+    },
+    {
+      name: 'Priya Nair',
+      role: 'Celebration host',
+      quote:
+        '“Ordered a custom box of vanilla cupcakes and blueberry tarts for an office break — the team was so accommodating and it arrived warm, neatly packed, and right on time!”',
+      topSticker: '🧁',
+      bottomSticker: '🍪',
+    },
+  ];
+  protected readonly activeReviewIndex = signal(0);
+  protected readonly activeReview = computed(
+    () => this.guestReviews[this.activeReviewIndex()]
+  );
 
   private readonly ai = inject(AiService); protected readonly aiReply = signal('');
   protected readonly chatOpen = signal(false);
@@ -315,7 +360,52 @@ export class Home implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    if (typeof window !== 'undefined') {
+      this.reviewTimer = setInterval(() => this.nextReview(), 4200);
+      this.menuTimer = setInterval(() => this.nextMenu(), 3800);
+      this.heroTimer = setInterval(() => this.nextHeroBanner(), 4500);
+    }
     await Promise.all([this.loadSpecialsFromCategories(), this.loadCatalogProducts()]);
+    if (typeof window !== 'undefined') {
+      setTimeout(() => AOS.refresh(), 80);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.reviewTimer) {
+      clearInterval(this.reviewTimer);
+      this.reviewTimer = null;
+    }
+    if (this.menuTimer) {
+      clearInterval(this.menuTimer);
+      this.menuTimer = null;
+    }
+    if (this.heroTimer) {
+      clearInterval(this.heroTimer);
+      this.heroTimer = null;
+    }
+  }
+
+  protected nextHeroBanner(): void {
+    this.activeHeroIndex.update((i) => (i + 1) % this.heroBanners.length);
+  }
+
+  protected setHeroBanner(index: number): void {
+    this.activeHeroIndex.set(index);
+  }
+
+  protected nextReview(): void {
+    this.activeReviewIndex.update((i) => (i + 1) % this.guestReviews.length);
+  }
+
+  protected prevReview(): void {
+    this.activeReviewIndex.update(
+      (i) => (i - 1 + this.guestReviews.length) % this.guestReviews.length
+    );
+  }
+
+  protected setReview(index: number): void {
+    this.activeReviewIndex.set(index);
   }
 
   protected async loadSpecialsFromCategories(): Promise<void> {

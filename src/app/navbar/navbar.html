@@ -1,4 +1,4 @@
-<header class="navbar">
+<header class="navbar" data-aos="fade-down" data-aos-duration="600">
   <div class="nav-container">
     <!-- Brand Logo -->
     <a routerLink="/" class="brand" (click)="closeMenus()">
@@ -11,22 +11,21 @@
 
     <!-- Center Navigation Links -->
     <nav class="nav-links" [class.open]="isMobileMenuOpen()">
-      <a
-        routerLink="/"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeMenus()"
-      >
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenus()">
         Home
       </a>
       <a routerLink="/about" routerLinkActive="active" (click)="closeMenus()">About Us</a>
       <a routerLink="/products" routerLinkActive="active" (click)="closeMenus()">Products</a>
       <a routerLink="/order-now" routerLinkActive="active" (click)="closeMenus()">Order Now</a>
-      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">Contact</a>
+
       <a routerLink="/speciality-cakes" routerLinkActive="active" (click)="closeMenus()">
         Speciality Cakes
       </a>
       <a routerLink="/blogs" routerLinkActive="active" (click)="closeMenus()">Blogs</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenus()">Contact</a>
       <a routerLink="/login" routerLinkActive="active" class="mobile-only-link" (click)="closeMenus()">
         {{ currentUser() ? 'My Orders (' + currentUser() + ')' : 'Customer Login' }}
       </a>
