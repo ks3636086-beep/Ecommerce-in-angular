@@ -19,18 +19,6 @@
       <a href="#specials" class="hero-cta">Explore Our Menu →</a>
       <button type="button" class="hero-cta" (click)="toggleChat()">✨ Ask AI</button>
     </div>
-
-    <div class="hero-dots" aria-label="Hero banner slides">
-      @for (b of heroBanners; track b; let i = $index) {
-        <button
-          type="button"
-          class="hero-dot"
-          [class.active]="activeHeroIndex() === i"
-          (click)="setHeroBanner(i)"
-          [attr.aria-label]="'Banner ' + (i + 1)"
-        ></button>
-      }
-    </div>
   </section>
 
   <!-- 2. Our Specials / Category Section -->

@@ -13,33 +13,6 @@
   transition: background-image 0.45s ease;
 }
 
-.hero-dots {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.45rem;
-  z-index: 3;
-}
-
-.hero-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px solid #8b6d5c;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-}
-
-.hero-dot.active {
-  width: 22px;
-  border-radius: 999px;
-  background: #361f12;
-  border-color: #361f12;
-}
-
 .hero::before {
   content: '';
   position: absolute;
