@@ -17,6 +17,7 @@
       </p>
 
       <a href="#specials" class="hero-cta">Explore Our Menu →</a>
+      <button type="button" class="hero-cta" (click)="toggleChat()">✨ Ask AI</button>
     </div>
   </section>
 
@@ -40,12 +41,10 @@
 
     <div class="specials-grid">
       @for (item of specials(); track item.id) {
-      <article
-        class="special-card"
-        [routerLink]="['/products']"
-        [queryParams]="{ category: item.name }"
-        style="cursor: pointer;"
-      >
+      <article class="special-card"
+               [routerLink]="['/products']"
+               [queryParams]="{ category: item.name }"
+               style="cursor: pointer;">
         <div class="arch-box">
           <img [src]="item.image" [alt]="item.name" />
         </div>
@@ -81,14 +80,12 @@
 
       <div class="menu-tabs">
         @for (tab of menuTabs; track tab) {
-          <button
-            type="button"
-            class="menu-tab"
-            [class.active]="activeMenuTab() === tab"
-            (click)="selectMenuTab(tab)"
-          >
-            {{ tab }}
-          </button>
+        <button type="button"
+                class="menu-tab"
+                [class.active]="activeMenuTab() === tab"
+                (click)="selectMenuTab(tab)">
+          {{ tab }}
+        </button>
         }
       </div>
     </div>
@@ -119,14 +116,14 @@
         <!-- 3 Side Arch Cards -->
         <div class="menu-cards">
           @for (item of sideMenuItems(); track item.id) {
-            <button type="button" class="menu-mini-card" (click)="focusMenuItem(item)">
-              <div class="mini-img-box">
-                <img [src]="item.image" [alt]="item.name" />
-              </div>
-              <strong>{{ item.name }}</strong>
-              <span class="mini-sub">{{ item.subtitle }}</span>
-              <span class="mini-price">{{ item.price }}</span>
-            </button>
+          <button type="button" class="menu-mini-card" (click)="focusMenuItem(item)">
+            <div class="mini-img-box">
+              <img [src]="item.image" [alt]="item.name" />
+            </div>
+            <strong>{{ item.name }}</strong>
+            <span class="mini-sub">{{ item.subtitle }}</span>
+            <span class="mini-price">{{ item.price }}</span>
+          </button>
           }
         </div>
       </div>
@@ -181,75 +178,71 @@
   </section>
 
   @if (modalProduct(); as prod) {
-    <div class="modal-backdrop" (click)="closeOrderModal()">
-      <div class="order-modal" (click)="$event.stopPropagation()">
-        <div class="modal-head">
-          <h3>Confirm Your Order</h3>
-          <button type="button" class="close-x" (click)="closeOrderModal()">✕</button>
+  <div class="modal-backdrop" (click)="closeOrderModal()">
+    <div class="order-modal" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>Confirm Your Order</h3>
+        <button type="button" class="close-x" (click)="closeOrderModal()">✕</button>
+      </div>
+
+      <p class="modal-prod">
+        <strong>{{ prod.name }}</strong> • {{ prod.price }}
+      </p>
+
+      <form (submit)="submitOrder($event)">
+        <div class="field">
+          <label for="home-order-name">Your Name (Quick Login)</label>
+          <input id="home-order-name"
+                 type="text"
+                 placeholder="Apna naam likhein..."
+                 [ngModel]="customerName()"
+                 (ngModelChange)="customerName.set($event)"
+                 name="customerName" />
         </div>
 
-        <p class="modal-prod">
-          <strong>{{ prod.name }}</strong> • {{ prod.price }}
-        </p>
+        <div class="field">
+          <label for="home-order-qty">Quantity</label>
+          <input id="home-order-qty"
+                 type="number"
+                 min="1"
+                 [ngModel]="orderQty()"
+                 (ngModelChange)="orderQty.set($event)"
+                 name="orderQty" />
+        </div>
 
-        <form (submit)="submitOrder($event)">
-          <div class="field">
-            <label for="home-order-name">Your Name (Quick Login)</label>
-            <input
-              id="home-order-name"
-              type="text"
-              placeholder="Apna naam likhein..."
-              [ngModel]="customerName()"
-              (ngModelChange)="customerName.set($event)"
-              name="customerName"
-            />
-          </div>
+        @if (modalError()) {
+        <p class="err-msg">{{ modalError() }}</p>
+        }
 
-          <div class="field">
-            <label for="home-order-qty">Quantity</label>
-            <input
-              id="home-order-qty"
-              type="number"
-              min="1"
-              [ngModel]="orderQty()"
-              (ngModelChange)="orderQty.set($event)"
-              name="orderQty"
-            />
-          </div>
-
-          @if (modalError()) {
-            <p class="err-msg">{{ modalError() }}</p>
-          }
-
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" (click)="closeOrderModal()">Cancel</button>
-            <button type="submit" class="btn-confirm">Place Order →</button>
-          </div>
-        </form>
-      </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" (click)="closeOrderModal()">Cancel</button>
+          <button type="submit" class="btn-confirm">Place Order →</button>
+        </div>
+      </form>
     </div>
+  </div>
   }
 
   @if (placedOrder(); as ord) {
-    <div class="modal-backdrop" (click)="closeSuccessModal()">
-      <div class="order-modal success-modal" (click)="$event.stopPropagation()">
-        <div class="success-icon">🎉</div>
-        <h3>Order Placed!</h3>
-        <p class="success-sub">
-          Thank you, <strong>{{ ord.customer_name }}</strong>! Aapka order admin ko bhej diya gaya hai.
-        </p>
-        <div class="success-summary">
-          <div><span>Product</span><strong>{{ ord.product_name }}</strong></div>
-          <div><span>Quantity</span><strong>{{ ord.qty }}</strong></div>
-          <div><span>Total</span><strong>{{ ord.total_amount }}</strong></div>
-          <div><span>Status</span><strong>{{ ord.order_status }}</strong></div>
-        </div>
-        <div class="modal-actions center-actions">
-          <button type="button" class="btn-cancel" (click)="closeSuccessModal()">OK</button>
-          <a routerLink="/login" class="btn-confirm" (click)="closeSuccessModal()">View My Orders →</a>
-        </div>
+  <div class="modal-backdrop" (click)="closeSuccessModal()">
+    <div class="order-modal success-modal" (click)="$event.stopPropagation()">
+      <div class="success-icon">🎉</div>
+      <h3>Order Placed!</h3>
+      <p class="success-sub">
+        Thank you, <strong>{{ ord.customer_name }}</strong>! Aapka order admin ko bhej diya gaya hai.
+      </p>
+      <div class="success-summary">
+        <div><span>Product</span><strong>{{ ord.product_name }}</strong></div>
+        <div><span>Quantity</span><strong>{{ ord.qty }}</strong></div>
+        <div><span>Total</span><strong>{{ ord.total_amount }}</strong></div>
+        <div><span>Status</span><strong>{{ ord.order_status }}</strong></div>
+      </div>
+      <div class="modal-actions center-actions">
+        <button type="button" class="btn-cancel" (click)="closeSuccessModal()">OK</button>
+        <a routerLink="/login" class="btn-confirm" (click)="closeSuccessModal()">View My Orders →</a>
       </div>
     </div>
+  </div>
   }
 
   <!-- 5. Why Bake Break (4 Promise Cards) -->
@@ -306,4 +299,31 @@
       </article>
     </div>
   </section>
+
+  @if (chatOpen()) {
+  <div class="ai-chat-box">
+    <div class="ai-chat-head">
+      <strong>✨ Bakery AI Assistant</strong>
+      <button type="button" (click)="toggleChat()">✕</button>
+    </div>
+    <div class="ai-chat-body">
+      @for (msg of chatMessages(); track $index) {
+      <div [class]="msg.sender === 'user' ? 'msg-user' : 'msg-ai'">
+        {{ msg.text }}
+      </div>
+      }
+      @if (chatLoading()) {
+      <div class="msg-ai">Soch raha hoon...</div>
+      }
+    </div>
+    <form class="ai-chat-form" (submit)="sendChatMessage($event)">
+      <input type="text"
+             placeholder="Cake, pastry ya order ke baare mein puchein..."
+             [ngModel]="chatInput()"
+             (ngModelChange)="chatInput.set($event)"
+             name="chatInput" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  }
 </div>

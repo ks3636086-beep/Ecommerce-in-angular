@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CartService } from '../cart.service';
 import { OrderRow, OrderService } from '../order.service';
 import { supabase } from '../supabase'; // folder level ke hisaab se path check karein (jaise ../supabase ya ../../supabase)
+import { AiService } from '../ai.service';
 
 export interface BakerySpecial {
   id: number;
@@ -41,6 +42,18 @@ export interface CatalogProduct {
 export class Home implements OnInit {
   private readonly cart = inject(CartService);
   private readonly orderService = inject(OrderService);
+
+  private readonly ai = inject(AiService); protected readonly aiReply = signal('');
+  protected readonly chatOpen = signal(false);
+  protected readonly chatInput = signal('');
+  protected readonly chatLoading = signal(false);
+  protected readonly chatMessages = signal<{ sender: 'user' | 'ai'; text: string }[]>([
+    {
+      sender: 'ai',
+      text: 'Hi! Main aapki bakery assistant hoon. Cakes, pastries ya menu ke baare mein kya jaanna hai?',
+    },
+  ]);
+
 
   protected readonly addedMsg = signal('');
   protected readonly modalProduct = signal<CatalogProduct | null>(null);
@@ -363,6 +376,35 @@ export class Home implements OnInit {
       });
 
     this.catalogProducts.set(mapped);
+  }
+
+  protected async askAi() { this.aiReply.set(await this.ai.generateText('Suggest 1 bakery cake special')); }
+
+  protected toggleChat(): void {
+    this.chatOpen.update((v) => !v);
+  }
+
+  protected async sendChatMessage(event: Event): Promise<void> {
+    event.preventDefault();
+    const text = this.chatInput().trim();
+    if (!text || this.chatLoading()) return;
+
+    this.chatMessages.update((msgs) => [...msgs, { sender: 'user', text }]);
+    this.chatInput.set('');
+    this.chatLoading.set(true);
+
+    const catalogText = this.catalogProducts()
+      .map((p) => `${p.name} (${p.category}, ${p.price || 'Price on request'}) - ${p.description}`)
+      .join('; ');
+
+    const prompt = `You are a helpful bakery assistant. Available products: ${catalogText || 'Cakes, pastries, cookies, coffee'}. Customer asks: ${text}. Reply briefly and helpfully in the same language (Hindi/Hinglish/English) as the customer.`;
+
+    const reply = await this.ai.generateText(prompt);
+    this.chatMessages.update((msgs) => [
+      ...msgs,
+      { sender: 'ai', text: reply || 'Abhi reply nahi aa paya, thodi der baad try karein.' },
+    ]);
+    this.chatLoading.set(false);
   }
 
   protected readonly filteredCatalog = computed(() => {
